@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -34,7 +35,7 @@ def organization_list_view(request):
     manageable_roles = (
         get_manageable_roles(membership.role) if membership and can_manage_members else []
     )
-    manageable_role_values = {value for value, _ in manageable_roles}
+    manageable_role_values = {value for value, _label in manageable_roles}
     active_owner_count = sum(
         1
         for m in members
@@ -89,7 +90,7 @@ def organization_create_view(request):
     if not name:
         messages.error(request, _("Organization name is required."))
         return redirect("organizations:list")
-    org, _ = create_organization_with_owner(name=name, owner=request.user)
+    org, _membership = create_organization_with_owner(name=name, owner=request.user)
     request.session["active_organization_id"] = str(org.id)
     messages.success(request, _("Workspace '%(name)s' created.") % {"name": org.name})
     return redirect("dashboard:home")
@@ -108,7 +109,14 @@ def organization_switch_view(request):
         messages.success(request, _("Switched to '%(name)s'.") % {"name": org.name})
     except TenantAccessDeniedError:
         messages.error(request, _("Access to the selected organization was denied."))
-    return redirect(request.POST.get("next") or "dashboard:home")
+    next_url = request.POST.get("next", "")
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return redirect(next_url)
+    return redirect("dashboard:home")
 
 
 @login_required

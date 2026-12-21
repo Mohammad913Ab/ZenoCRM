@@ -10,9 +10,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libpq-dev gcc gettext \
     && rm -rf /var/lib/apt/lists/*
 
+ARG INSTALL_DEV=false
 COPY web/requirements/ /app/requirements/
 RUN pip install --upgrade pip \
-    && pip install -r /app/requirements/production.txt
+    && pip install -r /app/requirements/production.txt \
+    && if [ "$INSTALL_DEV" = "true" ]; then pip install -r /app/requirements/development.txt; fi
 
 RUN addgroup --system app && adduser --system --ingroup app app
 

@@ -70,7 +70,7 @@ def get_manageable_roles(actor_role: str) -> list[tuple[str, str]]:
 
 
 def _ensure_can_manage_role(actor_role: str, target_role: str) -> None:
-    allowed_values = {value for value, _ in get_manageable_roles(actor_role)}
+    allowed_values = {value for value, _label in get_manageable_roles(actor_role)}
     if target_role not in allowed_values:
         raise MemberManagementError(
             _("You do not have permission to assign or manage this role.")
@@ -138,7 +138,7 @@ def add_or_invite_member(
     if not normalized_email:
         raise MemberManagementError(_("Email address is required."))
 
-    valid_roles = {value for value, _ in OrganizationMembership.Role.choices}
+    valid_roles = {value for value, _label in OrganizationMembership.Role.choices}
     if role not in valid_roles:
         raise MemberManagementError(_("Invalid role selected."))
 
@@ -196,7 +196,7 @@ def update_member_role(
     new_role: str,
 ) -> OrganizationMembership:
     """Update a member's role inside the organization with hierarchy & last-owner checks."""
-    valid_roles = {value for value, _ in OrganizationMembership.Role.choices}
+    valid_roles = {value for value, _label in OrganizationMembership.Role.choices}
     if new_role not in valid_roles:
         raise MemberManagementError(_("Invalid role selected."))
 

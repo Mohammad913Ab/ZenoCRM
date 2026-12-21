@@ -95,7 +95,7 @@ def lead_status_view(request, lead_id):
 @require_POST
 def lead_convert_view(request, lead_id):
     try:
-        _, person, company = convert_lead_to_customer(
+        _lead, person, company = convert_lead_to_customer(
             organization=request.organization,
             lead_id=lead_id,
             actor=request.user,
