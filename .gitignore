@@ -1,0 +1,86 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Local preview and web tooling files (not part of the Django repository)
+server.js
+package.json
+package-lock.json
+bun.lock
+bun.lockb
+metadata.json
+index.html
+vite.config.ts
+vite.config.js
+tsconfig.json
+tsconfig.*.json
+src/
+public/
+
+# Local agent and temporary artifacts
+.ai/
+.ai-*/
+.agent/
+.agent-*/
+.codex/
+.cursor/
+.claude/
+.opencode/
+.tmp/
+.temp/
+tmp/
+temp/
+*.metadata.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+ENV/
+
+# Django and runtime data
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+uploads/
+backups/
+
+# Node and frontend build artifacts
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+.vite/
+
+# IDE and operating system
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Test and coverage artifacts
+junit.xml
+coverage.xml

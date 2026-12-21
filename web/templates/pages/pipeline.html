@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sales Pipeline — ZenoCRM{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 20px;font-size:24px;">Sales Pipeline</h1>
+<div class="kanban-grid">
+  {% for col in columns %}
+    <div class="card">
+      <div class="card-header">
+        <strong>{{ col.label }}</strong>
+        <span class="text-muted tabular-nums" style="font-size:12px;">${{ col.total|floatformat:0 }}</span>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px;padding:12px;">
+        {% for deal in col.deals %}
+          <div data-deal-card style="border:1px solid var(--color-border);border-radius:6px;padding:10px;">
+            <div style="font-weight:600;font-size:13px;">{{ deal.title }}</div>
+            <div class="text-muted tabular-nums" style="font-size:12px;margin:4px 0 8px;">${{ deal.amount|floatformat:0 }}</div>
+            <select class="select js-deal-stage-select" data-url="{% url 'sales:deal_stage' deal.id %}">
+              {% for value, label in stage_choices %}
+                <option value="{{ value }}" {% if deal.stage == value %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <div class="js-lost-reason-row" style="display:none;margin-top:8px;">
+              <input type="text" class="input js-lost-reason-input" placeholder="Lost reason required" />
+            </div>
+            <div class="js-deal-error" style="display:none;color:#dc2626;font-size:12px;margin-top:6px;"></div>
+          </div>
+        {% empty %}
+          <div class="text-muted" style="font-size:12px;">No deals</div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block extra_js %}
+  <script src="{% static 'js/kanban.js' %}"></script>
+{% endblock %}

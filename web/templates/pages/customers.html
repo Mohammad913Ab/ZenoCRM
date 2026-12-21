@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Customers — ZenoCRM{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+  <h1 style="margin:0;font-size:24px;">Customers</h1>
+  <form method="get" style="display:flex;gap:8px;">
+    <input name="q" value="{{ search }}" class="input" placeholder="Search people or companies" />
+    <button type="submit" class="btn btn-secondary">Search</button>
+  </form>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;">
+  <div class="card">
+    <div class="card-header"><strong>People ({{ people|length }})</strong></div>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Email</th><th>Job Title</th></tr></thead>
+      <tbody>
+        {% for person in people %}
+          <tr>
+            <td><a href="{% url 'customers:person_detail' person.id %}" style="font-weight:600;">{{ person.full_name }}</a></td>
+            <td>{{ person.email|default:"—" }}</td>
+            <td>{{ person.job_title|default:"—" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="text-muted">No people found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><strong>Companies ({{ companies|length }})</strong></div>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Industry</th><th>City</th></tr></thead>
+      <tbody>
+        {% for company in companies %}
+          <tr>
+            <td><a href="{% url 'customers:company_detail' company.id %}" style="font-weight:600;">{{ company.name }}</a></td>
+            <td>{{ company.industry|default:"—" }}</td>
+            <td>{{ company.city|default:"—" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="text-muted">No companies found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

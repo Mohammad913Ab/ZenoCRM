@@ -1,0 +1,11 @@
+from django.urls import path
+
+from . import views
+
+app_name = "leads"
+
+urlpatterns = [
+    path("", views.lead_list_view, name="list"),
+    path("create/", views.lead_create_view, name="create"),
+    path("<uuid:lead_id>/convert/", views.lead_convert_view, name="convert"),
+]

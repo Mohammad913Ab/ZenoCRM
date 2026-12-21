@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Leads — ZenoCRM{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 20px;font-size:24px;">Leads</h1>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Title</th><th>Contact</th><th>Company</th><th>Source</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+    <tbody>
+      {% for lead in leads %}
+        <tr>
+          <td style="font-weight:600;">{{ lead.title }}</td>
+          <td>{{ lead.first_name }} {{ lead.last_name }}</td>
+          <td>{{ lead.company_name|default:"—" }}</td>
+          <td>{{ lead.get_source_display }}</td>
+          <td>{{ lead.get_status_display }}</td>
+          <td class="text-right">
+            {% if lead.status == "qualified" %}
+              <form method="post" action="{% url 'leads:convert' lead.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Convert</button>
+              </form>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-muted">No leads found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

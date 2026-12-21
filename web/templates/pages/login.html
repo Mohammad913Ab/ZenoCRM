@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sign in — ZenoCRM{% endblock %}
+{% block auth_content %}
+<div class="card">
+  <div class="card-header"><h1 style="margin:0;font-size:18px;">Sign in to ZenoCRM</h1></div>
+  <form method="post" class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+    {% csrf_token %}
+    <div>
+      <label style="display:block;font-size:12px;margin-bottom:6px;">Email</label>
+      <input name="email" type="email" required class="input" placeholder="you@company.com" />
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;margin-bottom:6px;">Password</label>
+      <input name="password" type="password" required class="input" />
+    </div>
+    <button type="submit" class="btn btn-primary">Sign in</button>
+    <p class="text-muted" style="font-size:12px;margin:0;">
+      Need a workspace? <a href="{% url 'accounts:register' %}" style="text-decoration:underline;">Create an account</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

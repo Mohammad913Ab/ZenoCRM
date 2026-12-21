@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Tasks — ZenoCRM{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 20px;font-size:24px;">Tasks</h1>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Task</th><th>Priority</th><th>Due Date</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+    <tbody>
+      {% for task in tasks %}
+        <tr>
+          <td style="font-weight:600;">{{ task.title }}</td>
+          <td>{{ task.get_priority_display }}</td>
+          <td class="tabular-nums">{{ task.due_date|default:"—" }}{% if task.is_overdue %} (Overdue){% endif %}</td>
+          <td>{{ task.get_status_display }}</td>
+          <td class="text-right">
+            <form method="post" action="{% url 'tasks:toggle' task.id %}" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-secondary">{% if task.status == "completed" %}Reopen{% else %}Complete{% endif %}</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-muted">No tasks found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

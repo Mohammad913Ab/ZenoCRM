@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Create Workspace — ZenoCRM{% endblock %}
+{% block auth_content %}
+<div class="card">
+  <div class="card-header"><h1 style="margin:0;font-size:18px;">Create your ZenoCRM workspace</h1></div>
+  <form method="post" class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+    {% csrf_token %}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div>
+        <label style="display:block;font-size:12px;margin-bottom:6px;">First name</label>
+        <input name="first_name" type="text" class="input" />
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;margin-bottom:6px;">Last name</label>
+        <input name="last_name" type="text" class="input" />
+      </div>
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;margin-bottom:6px;">Organization name</label>
+      <input name="organization_name" type="text" required class="input" placeholder="Acme Corp" />
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;margin-bottom:6px;">Work email</label>
+      <input name="email" type="email" required class="input" />
+    </div>
+    <div>
+      <label style="display:block;font-size:12px;margin-bottom:6px;">Password</label>
+      <input name="password" type="password" required minlength="8" class="input" />
+    </div>
+    <button type="submit" class="btn btn-primary">Create workspace</button>
+    <p class="text-muted" style="font-size:12px;margin:0;">
+      Already have an account? <a href="{% url 'accounts:login' %}" style="text-decoration:underline;">Sign in</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

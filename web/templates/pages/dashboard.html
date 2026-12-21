@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ZenoCRM{% endblock %}
+{% block content %}
+<div style="margin-bottom:24px;">
+  <h1 style="margin:0;font-size:24px;">Dashboard</h1>
+  <p class="text-muted" style="margin:6px 0 0;font-size:14px;">{{ active_organization.name }} overview</p>
+</div>
+
+<div class="kpi-grid" style="margin-bottom:24px;">
+  <div class="card card-body"><div class="text-muted" style="font-size:12px;">Total Customers</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.total_customers }}</div><div class="text-muted" style="font-size:12px;margin-top:4px;">{{ metrics.total_people }} people · {{ metrics.total_companies }} companies</div></div>
+  <div class="card card-body"><div class="text-muted" style="font-size:12px;">New Leads</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.new_leads }}</div></div>
+  <div class="card card-body"><div class="text-muted" style="font-size:12px;">Active Deals</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.active_deals }}</div><div class="text-muted tabular-nums" style="font-size:12px;margin-top:4px;">${{ metrics.pipeline_value|floatformat:0 }} pipeline</div></div>
+  <div class="card card-body"><div class="text-muted" style="font-size:12px;">Won / Lost</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.won_deals }} / {{ metrics.lost_deals }}</div></div>
+  <div class="card card-body"><div class="text-muted" style="font-size:12px;">Lead Conversion</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.conversion_rate }}%</div></div>
+  <div class="card card-body"><div class="text-muted" style="font-size:12px;">Overdue Tasks</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.overdue_tasks }}</div></div>
+</div>
+
+<div class="card">
+  <div class="card-header"><strong>Recent Activities</strong><a href="{% url 'activities:list' %}" class="btn btn-secondary">View all</a></div>
+  {% if metrics.recent_activities %}
+    <table class="table">
+      <thead><tr><th>Type</th><th>Subject</th><th>Actor</th><th class="text-right">Date</th></tr></thead>
+      <tbody>
+        {% for activity in metrics.recent_activities %}
+          <tr>
+            <td>{{ activity.get_activity_type_display }}</td>
+            <td>{{ activity.subject }}</td>
+            <td>{{ activity.actor|default:"—" }}</td>
+            <td class="text-right tabular-nums">{{ activity.occurred_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="card-body text-muted" style="font-size:13px;">No activities recorded yet.</div>
+  {% endif %}
+</div>
+{% endblock %}
