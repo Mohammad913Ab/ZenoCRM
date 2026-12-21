@@ -17,7 +17,7 @@ RUN pip install --upgrade pip \
 RUN addgroup --system app && adduser --system --ingroup app app
 
 COPY docker/django/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod 755 /entrypoint.sh
 
 COPY --chown=app:app web/ /app/
 RUN mkdir -p /app/staticfiles /app/media && chown -R app:app /app
