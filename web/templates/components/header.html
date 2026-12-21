@@ -22,7 +22,7 @@
   </div>
 
   <div class="topbar-desktop-controls">
-    <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+    <form method="post" action="{% url 'set_language' %}" class="inline-form">
       {% csrf_token %}
       <input name="next" type="hidden" value="{{ request.get_full_path }}" />
       <input name="language" type="hidden" value="{% if LANGUAGE_CODE == 'fa' %}en{% else %}fa{% endif %}" />
@@ -33,7 +33,7 @@
       >{% if LANGUAGE_CODE == 'fa' %}EN{% else %}فا{% endif %}</button>
     </form>
     <button id="theme-toggle" type="button" class="btn btn-secondary btn-sm">{% trans "Theme" %}</button>
-    <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+    <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
       {% csrf_token %}
       <button type="submit" class="btn btn-secondary btn-sm">{% trans "Sign out" %}</button>
     </form>

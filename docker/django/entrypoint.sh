@@ -7,7 +7,7 @@ if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
 fi
 
 if [ "${COLLECT_STATIC:-false}" = "true" ]; then
-    python manage.py collectstatic --noinput
+    python manage.py collectstatic --noinput --clear
 fi
 
 exec "$@"

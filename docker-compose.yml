@@ -39,6 +39,7 @@ services:
       - .env
     environment:
       DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.production}
+      COLLECT_STATIC: ${COLLECT_STATIC:-true}
     volumes:
       - static_volume:/app/staticfiles
       - media_volume:/app/media

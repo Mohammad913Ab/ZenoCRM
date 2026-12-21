@@ -6,8 +6,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{% block title %}ZenoCRM{% endblock %}</title>
-    <script src="{% static 'js/theme.js' %}?v=3"></script>
-    <link rel="stylesheet" href="{% static 'css/app.css' %}?v=3" />
+    <script src="{% static 'js/theme.js' %}?v=4"></script>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}?v=4" />
   </head>
   <body>
     {% if user.is_authenticated %}
@@ -31,7 +31,7 @@
               <span class="brand-mark">Z</span>
               <span>ZenoCRM</span>
             </div>
-            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+            <form method="post" action="{% url 'set_language' %}" class="inline-form">
               {% csrf_token %}
               <input name="next" type="hidden" value="{{ request.get_full_path }}" />
               <input name="language" type="hidden" value="{% if LANGUAGE_CODE == 'fa' %}en{% else %}fa{% endif %}" />
@@ -50,7 +50,7 @@
     {% endif %}
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
-    <script src="{% static 'js/app.js' %}?v=3"></script>
+    <script src="{% static 'js/app.js' %}?v=4"></script>
     {% block extra_js %}{% endblock %}
   </body>
 </html>
