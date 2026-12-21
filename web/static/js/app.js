@@ -49,6 +49,10 @@
       if (event.key === "Escape") closeSheet();
     });
 
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900) closeSheet();
+    });
+
     var mobileThemeBtn = document.getElementById("mobile-theme-toggle");
     var desktopThemeBtn = document.getElementById("theme-toggle");
     if (mobileThemeBtn && desktopThemeBtn) {

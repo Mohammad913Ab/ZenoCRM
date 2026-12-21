@@ -2,37 +2,39 @@
 {% load i18n %}
 {% block title %}{% trans "Dashboard" %} — ZenoCRM{% endblock %}
 {% block content %}
-<div style="margin-bottom:24px;">
-  <h1 class="page-title">{% trans "Dashboard" %}</h1>
-  <p class="page-subtitle">{{ active_organization.name }} · {% trans "overview" %}</p>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{% trans "Dashboard" %}</h1>
+    <p class="page-subtitle">{{ active_organization.name }} · {% trans "overview" %}</p>
+  </div>
 </div>
 
-<div class="kpi-grid" style="margin-bottom:24px;">
+<div class="kpi-grid">
   <div class="card card-body">
-    <div class="text-muted" style="font-size:12px;">{% trans "Total Customers" %}</div>
-    <div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.total_customers }}</div>
-    <div class="text-muted" style="font-size:12px;margin-top:4px;">{{ metrics.total_people }} {% trans "people" %} · {{ metrics.total_companies }} {% trans "companies" %}</div>
+    <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Total Customers" %}</div>
+    <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.total_customers }}</div>
+    <div class="text-muted" style="font-size:12px;margin-top:6px;">{{ metrics.total_people }} {% trans "people" %} · {{ metrics.total_companies }} {% trans "companies" %}</div>
   </div>
   <div class="card card-body">
-    <div class="text-muted" style="font-size:12px;">{% trans "New Leads" %}</div>
-    <div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.new_leads }}</div>
+    <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "New Leads" %}</div>
+    <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.new_leads }}</div>
   </div>
   <div class="card card-body">
-    <div class="text-muted" style="font-size:12px;">{% trans "Active Deals" %}</div>
-    <div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.active_deals }}</div>
-    <div class="text-muted tabular-nums" style="font-size:12px;margin-top:4px;">${{ metrics.pipeline_value|floatformat:0 }} {% trans "pipeline" %}</div>
+    <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Active Deals" %}</div>
+    <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.active_deals }}</div>
+    <div class="text-muted tabular-nums" style="font-size:12px;margin-top:6px;">${{ metrics.pipeline_value|floatformat:0 }} {% trans "pipeline" %}</div>
   </div>
   <div class="card card-body">
-    <div class="text-muted" style="font-size:12px;">{% trans "Won / Lost" %}</div>
-    <div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.won_deals }} / {{ metrics.lost_deals }}</div>
+    <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Won / Lost" %}</div>
+    <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.won_deals }} / {{ metrics.lost_deals }}</div>
   </div>
   <div class="card card-body">
-    <div class="text-muted" style="font-size:12px;">{% trans "Lead Conversion" %}</div>
-    <div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.conversion_rate }}%</div>
+    <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Lead Conversion" %}</div>
+    <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.conversion_rate }}%</div>
   </div>
   <div class="card card-body">
-    <div class="text-muted" style="font-size:12px;">{% trans "Overdue Tasks" %}</div>
-    <div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:6px;">{{ metrics.overdue_tasks }}</div>
+    <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Overdue Tasks" %}</div>
+    <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.overdue_tasks }}</div>
   </div>
 </div>
 

@@ -4,19 +4,19 @@
 {% block content %}
 <div class="page-header">
   <h1 class="page-title">{% trans "Leads" %}</h1>
-  <form method="get" style="display:flex;gap:8px;flex-wrap:wrap;">
-    <input name="q" value="{{ search }}" class="input" style="width:200px;" placeholder="{% trans 'Search leads' %}" />
+  <form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <input name="q" value="{{ search }}" class="input" style="width:200px;min-height:36px;" placeholder="{% trans 'Search leads' %}" />
     <select name="status" class="select select-compact" onchange="this.form.submit()">
       <option value="">{% trans "All statuses" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
-    <button type="submit" class="btn btn-secondary">{% trans "Filter" %}</button>
+    <button type="submit" class="btn btn-secondary btn-sm">{% trans "Filter" %}</button>
   </form>
 </div>
 
-<details class="card create-panel" style="margin-bottom:20px;">
+<details class="card create-panel">
   <summary class="card-header">
     <strong>{% trans "Add Lead" %}</strong>
     <span class="btn btn-primary btn-sm">+ {% trans "New Lead" %}</span>
@@ -55,7 +55,7 @@
         {% endfor %}
       </select>
     </div>
-    <div style="grid-column: 1 / -1;">
+    <div class="form-actions">
       <button type="submit" class="btn btn-primary">{% trans "Save Lead" %}</button>
     </div>
   </form>

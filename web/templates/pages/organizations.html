@@ -6,9 +6,9 @@
   <h1 class="page-title">{% trans "Organizations & Team" %}</h1>
 </div>
 
-<div class="card" style="margin-bottom:20px;">
+<div class="card">
   <div class="card-header"><strong>{% trans "Create Organization" %}</strong></div>
-  <form method="post" action="{% url 'organizations:create' %}" class="card-body" style="display:flex;gap:10px;max-width:520px;flex-wrap:wrap;">
+  <form method="post" action="{% url 'organizations:create' %}" class="card-body" style="display:flex;gap:12px;max-width:540px;flex-wrap:wrap;">
     {% csrf_token %}
     <input name="name" required class="input" style="flex:1;min-width:200px;" placeholder="{% trans 'New organization name' %}" />
     <button type="submit" class="btn btn-primary">{% trans "Create" %}</button>
@@ -17,7 +17,7 @@
 
 {% if active_organization %}
   {% if can_manage_members %}
-    <div class="card" style="margin-bottom:20px;">
+    <div class="card">
       <div class="card-header">
         <strong>{% trans "Add Employee" %}</strong>
         <span class="text-muted" style="font-size:12px;">{{ active_organization.name }}</span>
@@ -78,7 +78,7 @@
               <tr>
                 <td>
                   <div style="font-weight:600;">{{ member.user.full_name|default:member.user.email }}</div>
-                  <div class="text-muted" style="font-size:12px;">{{ member.user.email }}</div>
+                  <div class="text-muted" style="font-size:12px;margin-top:2px;">{{ member.user.email }}</div>
                 </td>
                 <td>
                   {% if row.can_manage %}

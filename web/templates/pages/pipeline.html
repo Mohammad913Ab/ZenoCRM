@@ -6,7 +6,7 @@
   <h1 class="page-title">{% trans "Sales Pipeline" %}</h1>
 </div>
 
-<details class="card create-panel" style="margin-bottom:20px;">
+<details class="card create-panel">
   <summary class="card-header">
     <strong>{% trans "Add Deal" %}</strong>
     <span class="btn btn-primary btn-sm">+ {% trans "New Deal" %}</span>
@@ -33,7 +33,7 @@
       <label class="field-label">{% trans "Expected close date" %}</label>
       <input name="expected_close_date" type="date" class="input" />
     </div>
-    <div style="grid-column: 1 / -1;">
+    <div class="form-actions">
       <button type="submit" class="btn btn-primary">{% trans "Save Deal" %}</button>
     </div>
   </form>
@@ -48,21 +48,21 @@
       </div>
       <div class="card-body" style="display:flex;flex-direction:column;gap:12px;padding:12px;">
         {% for deal in col.deals %}
-          <div data-deal-card style="border:1px solid var(--color-border);border-radius:6px;padding:10px;">
-            <div style="font-weight:600;font-size:13px;">{{ deal.title }}</div>
-            <div class="text-muted tabular-nums" style="font-size:12px;margin:4px 0 8px;">${{ deal.amount|floatformat:0 }}</div>
-            <select class="select js-deal-stage-select" data-url="{% url 'sales:deal_stage' deal.id %}">
+          <div data-deal-card class="deal-card">
+            <div style="font-weight:600;font-size:13px;line-height:1.4;">{{ deal.title }}</div>
+            <div class="text-muted tabular-nums" style="font-size:12px;">${{ deal.amount|floatformat:0 }}</div>
+            <select class="select select-compact js-deal-stage-select" style="width:100%;" data-url="{% url 'sales:deal_stage' deal.id %}">
               {% for value, label in stage_choices %}
                 <option value="{{ value }}" {% if deal.stage == value %}selected{% endif %}>{{ label }}</option>
               {% endfor %}
             </select>
-            <div class="js-lost-reason-row" style="display:none;margin-top:8px;">
+            <div class="js-lost-reason-row" style="display:none;">
               <input type="text" class="input js-lost-reason-input" placeholder="{% trans 'Lost reason required' %}" />
             </div>
-            <div class="js-deal-error" style="display:none;color:#dc2626;font-size:12px;margin-top:6px;"></div>
+            <div class="js-deal-error" style="display:none;color:#dc2626;font-size:12px;"></div>
           </div>
         {% empty %}
-          <div class="text-muted" style="font-size:12px;">{% trans "No deals" %}</div>
+          <div class="text-muted" style="font-size:12px;padding:4px 0;">{% trans "No deals" %}</div>
         {% endfor %}
       </div>
     </div>
@@ -70,5 +70,5 @@
 </div>
 {% endblock %}
 {% block extra_js %}
-  <script src="{% static 'js/kanban.js' %}"></script>
+  <script src="{% static 'js/kanban.js' %}?v=3"></script>
 {% endblock %}

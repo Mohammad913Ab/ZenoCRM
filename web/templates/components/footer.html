@@ -1,0 +1,16 @@
+{% load i18n %}
+<footer class="app-footer">
+  <div class="app-footer-inner">
+    <span class="app-footer-brand">
+      <span class="brand-mark" style="width:20px;height:20px;font-size:11px;border-radius:6px;">Z</span>
+      <span>ZenoCRM</span>
+    </span>
+    <span class="app-footer-meta">
+      {% if active_organization %}
+        <span>{{ active_organization.name }}</span>
+        <span aria-hidden="true">·</span>
+      {% endif %}
+      <span class="tabular-nums">© {% now "Y" %} ZenoCRM</span>
+    </span>
+  </div>
+</footer>

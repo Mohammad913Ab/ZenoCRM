@@ -22,22 +22,18 @@
   </div>
 
   <div class="topbar-desktop-controls">
-    <div class="lang-switcher" aria-label="{% trans 'Language' %}">
-      <form method="post" action="{% url 'set_language' %}" style="display:inline;">
-        {% csrf_token %}
-        <input name="next" type="hidden" value="{{ request.get_full_path }}" />
-        <input name="language" type="hidden" value="en" />
-        <button type="submit" class="lang-btn {% if LANGUAGE_CODE == 'en' %}active{% endif %}">EN</button>
-      </form>
-      <form method="post" action="{% url 'set_language' %}" style="display:inline;">
-        {% csrf_token %}
-        <input name="next" type="hidden" value="{{ request.get_full_path }}" />
-        <input name="language" type="hidden" value="fa" />
-        <button type="submit" class="lang-btn {% if LANGUAGE_CODE == 'fa' %}active{% endif %}">فارسی</button>
-      </form>
-    </div>
+    <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+      {% csrf_token %}
+      <input name="next" type="hidden" value="{{ request.get_full_path }}" />
+      <input name="language" type="hidden" value="{% if LANGUAGE_CODE == 'fa' %}en{% else %}fa{% endif %}" />
+      <button
+        type="submit"
+        class="lang-toggle-btn"
+        aria-label="{% if LANGUAGE_CODE == 'fa' %}Switch to English{% else %}تغییر به فارسی{% endif %}"
+      >{% if LANGUAGE_CODE == 'fa' %}EN{% else %}فا{% endif %}</button>
+    </form>
     <button id="theme-toggle" type="button" class="btn btn-secondary btn-sm">{% trans "Theme" %}</button>
-    <form method="post" action="{% url 'accounts:logout' %}">
+    <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
       {% csrf_token %}
       <button type="submit" class="btn btn-secondary btn-sm">{% trans "Sign out" %}</button>
     </form>

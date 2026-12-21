@@ -10,7 +10,7 @@
   </form>
 </div>
 
-<div class="split-grid" style="margin-bottom:20px;">
+<div class="split-grid">
   <details class="card create-panel">
     <summary class="card-header">
       <strong>{% trans "Add Person" %}</strong>
@@ -47,7 +47,7 @@
           {% endfor %}
         </select>
       </div>
-      <div style="grid-column: 1 / -1;">
+      <div class="form-actions">
         <button type="submit" class="btn btn-primary">{% trans "Save Person" %}</button>
       </div>
     </form>
@@ -84,7 +84,7 @@
         <label class="field-label">{% trans "Website" %}</label>
         <input name="website" type="url" class="input" placeholder="https://" />
       </div>
-      <div style="grid-column: 1 / -1;">
+      <div class="form-actions">
         <button type="submit" class="btn btn-primary">{% trans "Save Company" %}</button>
       </div>
     </form>

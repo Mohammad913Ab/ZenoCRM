@@ -6,11 +6,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{% block title %}ZenoCRM{% endblock %}</title>
-    <script src="{% static 'js/theme.js' %}"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+    <script src="{% static 'js/theme.js' %}?v=3"></script>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}?v=3" />
   </head>
   <body>
     {% if user.is_authenticated %}
@@ -22,38 +19,38 @@
             {% include "partials/messages.html" %}
             {% block content %}{% endblock %}
           </main>
+          {% include "components/footer.html" %}
         </div>
       </div>
       {% include "components/mobile_nav.html" %}
     {% else %}
-      <main class="content" style="max-width: 440px; padding-top: 48px;">
-        <div class="auth-toolbar">
-          <div style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;">
-            <span class="brand-mark">Z</span>
-            <span>ZenoCRM</span>
-          </div>
-          <div class="lang-switcher">
+      <div class="auth-wrapper">
+        <main class="auth-main">
+          <div class="auth-toolbar">
+            <div style="display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;">
+              <span class="brand-mark">Z</span>
+              <span>ZenoCRM</span>
+            </div>
             <form method="post" action="{% url 'set_language' %}" style="display:inline;">
               {% csrf_token %}
               <input name="next" type="hidden" value="{{ request.get_full_path }}" />
-              <input name="language" type="hidden" value="en" />
-              <button type="submit" class="lang-btn {% if LANGUAGE_CODE == 'en' %}active{% endif %}">EN</button>
-            </form>
-            <form method="post" action="{% url 'set_language' %}" style="display:inline;">
-              {% csrf_token %}
-              <input name="next" type="hidden" value="{{ request.get_full_path }}" />
-              <input name="language" type="hidden" value="fa" />
-              <button type="submit" class="lang-btn {% if LANGUAGE_CODE == 'fa' %}active{% endif %}">فا</button>
+              <input name="language" type="hidden" value="{% if LANGUAGE_CODE == 'fa' %}en{% else %}fa{% endif %}" />
+              <button
+                type="submit"
+                class="lang-toggle-btn"
+                aria-label="{% if LANGUAGE_CODE == 'fa' %}Switch to English{% else %}تغییر به فارسی{% endif %}"
+              >{% if LANGUAGE_CODE == 'fa' %}EN{% else %}فا{% endif %}</button>
             </form>
           </div>
-        </div>
-        {% include "partials/messages.html" %}
-        {% block auth_content %}{% endblock %}
-      </main>
+          {% include "partials/messages.html" %}
+          {% block auth_content %}{% endblock %}
+        </main>
+        {% include "components/footer.html" %}
+      </div>
     {% endif %}
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
-    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/app.js' %}?v=3"></script>
     {% block extra_js %}{% endblock %}
   </body>
 </html>
