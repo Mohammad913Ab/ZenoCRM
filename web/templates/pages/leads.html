@@ -1,33 +1,116 @@
 {% extends "base.html" %}
-{% block title %}Leads — ZenoCRM{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Leads" %} — ZenoCRM{% endblock %}
 {% block content %}
-<h1 style="margin:0 0 20px;font-size:24px;">Leads</h1>
-<div class="card">
-  <table class="table">
-    <thead><tr><th>Title</th><th>Contact</th><th>Company</th><th>Source</th><th>Status</th><th class="text-right">Action</th></tr></thead>
-    <tbody>
-      {% for lead in leads %}
-        <tr>
-          <td style="font-weight:600;">{{ lead.title }}</td>
-          <td>{{ lead.first_name }} {{ lead.last_name }}</td>
-          <td>{{ lead.company_name|default:"—" }}</td>
-          <td>{{ lead.get_source_display }}</td>
-          <td>{{ lead.get_status_display }}</td>
-          <td class="text-right">
-            {% if lead.status == "qualified" %}
-              <form method="post" action="{% url 'leads:convert' lead.id %}" style="display:inline;">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-primary">Convert</button>
-              </form>
-            {% else %}
-              <span class="text-muted">—</span>
-            {% endif %}
-          </td>
-        </tr>
-      {% empty %}
-        <tr><td colspan="6" class="text-muted">No leads found.</td></tr>
+<div class="page-header">
+  <h1 class="page-title">{% trans "Leads" %}</h1>
+  <form method="get" style="display:flex;gap:8px;flex-wrap:wrap;">
+    <input name="q" value="{{ search }}" class="input" style="width:200px;" placeholder="{% trans 'Search leads' %}" />
+    <select name="status" class="select select-compact" onchange="this.form.submit()">
+      <option value="">{% trans "All statuses" %}</option>
+      {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
-    </tbody>
-  </table>
+    </select>
+    <button type="submit" class="btn btn-secondary">{% trans "Filter" %}</button>
+  </form>
+</div>
+
+<details class="card create-panel" style="margin-bottom:20px;">
+  <summary class="card-header">
+    <strong>{% trans "Add Lead" %}</strong>
+    <span class="btn btn-primary btn-sm">+ {% trans "New Lead" %}</span>
+  </summary>
+  <form method="post" action="{% url 'leads:create' %}" class="card-body form-grid">
+    {% csrf_token %}
+    <div>
+      <label class="field-label">{% trans "Title" %} *</label>
+      <input name="title" required class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "First name" %}</label>
+      <input name="first_name" class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Last name" %}</label>
+      <input name="last_name" class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Company" %}</label>
+      <input name="company_name" class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Email" %}</label>
+      <input name="email" type="email" class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Phone" %}</label>
+      <input name="phone" class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Source" %}</label>
+      <select name="source" class="select">
+        {% for value, label in source_choices %}
+          <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div style="grid-column: 1 / -1;">
+      <button type="submit" class="btn btn-primary">{% trans "Save Lead" %}</button>
+    </div>
+  </form>
+</details>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Title" %}</th>
+          <th>{% trans "Contact" %}</th>
+          <th>{% trans "Company" %}</th>
+          <th>{% trans "Source" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th class="text-end">{% trans "Action" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for lead in leads %}
+          <tr>
+            <td style="font-weight:600;">{{ lead.title }}</td>
+            <td>{{ lead.first_name }} {{ lead.last_name }}</td>
+            <td>{{ lead.company_name|default:"—" }}</td>
+            <td>{{ lead.get_source_display }}</td>
+            <td>
+              {% if lead.status != "converted" %}
+                <form method="post" action="{% url 'leads:status' lead.id %}" style="display:inline;">
+                  {% csrf_token %}
+                  <select name="status" class="select select-compact" onchange="this.form.submit()" aria-label="{% trans 'Status' %}">
+                    {% for value, label in editable_status_choices %}
+                      <option value="{{ value }}" {% if lead.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </form>
+              {% else %}
+                <span class="status-text status-active">{{ lead.get_status_display }}</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              {% if lead.status == "qualified" and can_convert %}
+                <form method="post" action="{% url 'leads:convert' lead.id %}" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-primary btn-sm">{% trans "Convert" %}</button>
+                </form>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-muted">{% trans "No leads found." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
 {% endblock %}

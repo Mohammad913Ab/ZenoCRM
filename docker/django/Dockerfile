@@ -7,7 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq-dev gcc \
+    && apt-get install -y --no-install-recommends libpq-dev gcc gettext \
     && rm -rf /var/lib/apt/lists/*
 
 COPY web/requirements/ /app/requirements/
@@ -20,7 +20,9 @@ COPY docker/django/entrypoint.sh /entrypoint.sh
 RUN sed -i 's/\r$//' /entrypoint.sh && chmod 755 /entrypoint.sh
 
 COPY --chown=app:app web/ /app/
-RUN mkdir -p /app/staticfiles /app/media && chown -R app:app /app
+RUN mkdir -p /app/staticfiles /app/media \
+    && find /app/locale -name '*.po' -exec sh -c 'msgfmt -o "${1%.po}.mo" "$1"' _ {} \; \
+    && chown -R app:app /app
 
 USER app
 

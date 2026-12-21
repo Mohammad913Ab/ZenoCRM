@@ -1,18 +1,22 @@
+{% load i18n %}
 <aside id="app-sidebar" class="sidebar">
-  <a href="{% url 'dashboard:home' %}" class="sidebar-brand">ZenoCRM</a>
-  <nav class="sidebar-nav" aria-label="Main navigation">
-    <a href="{% url 'dashboard:home' %}" class="sidebar-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}">Dashboard</a>
-    <a href="{% url 'customers:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'customers' %}active{% endif %}">Customers</a>
-    <a href="{% url 'leads:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'leads' %}active{% endif %}">Leads</a>
-    <a href="{% url 'sales:pipeline' %}" class="sidebar-link {% if request.resolver_match.app_name == 'sales' %}active{% endif %}">Sales Pipeline</a>
-    <a href="{% url 'activities:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'activities' %}active{% endif %}">Activities</a>
-    <a href="{% url 'tasks:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'tasks' %}active{% endif %}">Tasks</a>
-    <a href="{% url 'organizations:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'organizations' %}active{% endif %}">Organizations</a>
+  <a href="{% url 'dashboard:home' %}" class="sidebar-brand">
+    <span class="brand-mark">Z</span>
+    <span>ZenoCRM</span>
+  </a>
+  <nav class="sidebar-nav" aria-label="{% trans 'Main navigation' %}">
+    <a href="{% url 'dashboard:home' %}" class="sidebar-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}">{% trans "Dashboard" %}</a>
+    <a href="{% url 'customers:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'customers' %}active{% endif %}">{% trans "Customers" %}</a>
+    <a href="{% url 'leads:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'leads' %}active{% endif %}">{% trans "Leads" %}</a>
+    <a href="{% url 'sales:pipeline' %}" class="sidebar-link {% if request.resolver_match.app_name == 'sales' %}active{% endif %}">{% trans "Sales Pipeline" %}</a>
+    <a href="{% url 'activities:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'activities' %}active{% endif %}">{% trans "Activities" %}</a>
+    <a href="{% url 'tasks:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'tasks' %}active{% endif %}">{% trans "Tasks" %}</a>
+    <a href="{% url 'organizations:list' %}" class="sidebar-link {% if request.resolver_match.app_name == 'organizations' %}active{% endif %}">{% trans "Organizations" %}</a>
   </nav>
   <div class="sidebar-footer">
     <div>{{ user.email }}</div>
     {% if active_membership %}
-      <div style="margin-top: 4px;">Role: {{ active_membership.get_role_display }}</div>
+      <div style="margin-top: 4px;">{% trans "Role" %}: {{ active_membership.get_role_display }}</div>
     {% endif %}
   </div>
 </aside>

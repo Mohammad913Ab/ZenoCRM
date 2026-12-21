@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.core.exceptions import TenantAccessDeniedError
@@ -34,7 +35,7 @@ def task_list_view(request):
 def task_create_view(request):
     title = request.POST.get("title", "").strip()
     if not title:
-        messages.error(request, "Task title is required.")
+        messages.error(request, _("Task title is required."))
         return redirect("tasks:list")
 
     create_task(
@@ -45,7 +46,7 @@ def task_create_view(request):
         priority=request.POST.get("priority", Task.Priority.MEDIUM),
         assigned_to=request.user,
     )
-    messages.success(request, "Task created.")
+    messages.success(request, _("Task created."))
     return redirect("tasks:list")
 
 

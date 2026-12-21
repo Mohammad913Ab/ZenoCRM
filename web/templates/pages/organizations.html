@@ -1,29 +1,128 @@
 {% extends "base.html" %}
-{% block title %}Organizations — ZenoCRM{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Organizations" %} — ZenoCRM{% endblock %}
 {% block content %}
-<h1 style="margin:0 0 20px;font-size:24px;">Organizations</h1>
-<div class="card card-body" style="margin-bottom:20px;">
-  <form method="post" action="{% url 'organizations:create' %}" style="display:flex;gap:10px;max-width:460px;">
+<div class="page-header">
+  <h1 class="page-title">{% trans "Organizations & Team" %}</h1>
+</div>
+
+<div class="card" style="margin-bottom:20px;">
+  <div class="card-header"><strong>{% trans "Create Organization" %}</strong></div>
+  <form method="post" action="{% url 'organizations:create' %}" class="card-body" style="display:flex;gap:10px;max-width:520px;flex-wrap:wrap;">
     {% csrf_token %}
-    <input name="name" required class="input" placeholder="New organization name" />
-    <button type="submit" class="btn btn-primary">Create</button>
+    <input name="name" required class="input" style="flex:1;min-width:200px;" placeholder="{% trans 'New organization name' %}" />
+    <button type="submit" class="btn btn-primary">{% trans "Create" %}</button>
   </form>
 </div>
-<div class="card">
-  <div class="card-header"><strong>Active Workspace Members ({{ active_organization.name }})</strong></div>
-  <table class="table">
-    <thead><tr><th>User</th><th>Role</th><th>Status</th></tr></thead>
-    <tbody>
-      {% for member in members %}
-        <tr>
-          <td>{{ member.user.email }}</td>
-          <td>{{ member.get_role_display }}</td>
-          <td>{% if member.is_active %}Active{% else %}Inactive{% endif %}</td>
-        </tr>
-      {% empty %}
-        <tr><td colspan="3" class="text-muted">No members found.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+
+{% if active_organization %}
+  {% if can_manage_members %}
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-header">
+        <strong>{% trans "Add Employee" %}</strong>
+        <span class="text-muted" style="font-size:12px;">{{ active_organization.name }}</span>
+      </div>
+      <form method="post" action="{% url 'organizations:member_add' %}" class="card-body form-grid">
+        {% csrf_token %}
+        <div>
+          <label class="field-label">{% trans "First name" %}</label>
+          <input name="first_name" class="input" />
+        </div>
+        <div>
+          <label class="field-label">{% trans "Last name" %}</label>
+          <input name="last_name" class="input" />
+        </div>
+        <div>
+          <label class="field-label">{% trans "Work email" %} *</label>
+          <input name="email" type="email" required class="input" placeholder="employee@company.com" />
+        </div>
+        <div>
+          <label class="field-label">{% trans "Role" %}</label>
+          <select name="role" class="select">
+            {% for value, label in manageable_roles %}
+              <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label">{% trans "Initial password" %}</label>
+          <input name="password" type="password" minlength="8" class="input" placeholder="{% trans 'Optional (min 8 chars)' %}" />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">{% trans "Add Employee" %}</button>
+        </div>
+      </form>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <div class="card-header">
+      <strong>{% trans "Active Workspace Members" %} ({{ active_organization.name }})</strong>
+      <span class="text-muted tabular-nums" style="font-size:12px;">{{ member_rows|length }}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{% trans "Employee" %}</th>
+            <th>{% trans "Role" %}</th>
+            <th>{% trans "Status" %}</th>
+            {% if can_manage_members %}
+              <th class="text-end">{% trans "Actions" %}</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in member_rows %}
+            {% with member=row.membership %}
+              <tr>
+                <td>
+                  <div style="font-weight:600;">{{ member.user.full_name|default:member.user.email }}</div>
+                  <div class="text-muted" style="font-size:12px;">{{ member.user.email }}</div>
+                </td>
+                <td>
+                  {% if row.can_manage %}
+                    <form method="post" action="{% url 'organizations:member_role' member.id %}" style="display:inline;">
+                      {% csrf_token %}
+                      <select name="role" class="select select-compact" onchange="this.form.submit()" aria-label="{% trans 'Role' %}">
+                        {% for value, label in manageable_roles %}
+                          <option value="{{ value }}" {% if member.role == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                      </select>
+                    </form>
+                  {% else %}
+                    {{ member.get_role_display }}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if member.is_active %}
+                    <span class="status-text status-active">{% trans "Active" %}</span>
+                  {% else %}
+                    <span class="status-text status-inactive">{% trans "Inactive" %}</span>
+                  {% endif %}
+                </td>
+                {% if can_manage_members %}
+                  <td class="text-end">
+                    {% if row.can_toggle %}
+                      <form method="post" action="{% url 'organizations:member_toggle' member.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm {% if member.is_active %}btn-danger{% else %}btn-secondary{% endif %}">
+                          {% if member.is_active %}{% trans "Deactivate" %}{% else %}{% trans "Activate" %}{% endif %}
+                        </button>
+                      </form>
+                    {% else %}
+                      <span class="text-muted" style="font-size:12px;">{% if row.is_self %}{% trans "You" %}{% elif row.is_last_owner %}{% trans "Primary owner" %}{% else %}—{% endif %}</span>
+                    {% endif %}
+                  </td>
+                {% endif %}
+              </tr>
+            {% endwith %}
+          {% empty %}
+            <tr><td colspan="{% if can_manage_members %}4{% else %}3{% endif %}" class="text-muted">{% trans "No members found." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
 {% endblock %}

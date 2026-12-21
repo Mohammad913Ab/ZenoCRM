@@ -1,28 +1,83 @@
 {% extends "base.html" %}
-{% block title %}Tasks — ZenoCRM{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Tasks" %} — ZenoCRM{% endblock %}
 {% block content %}
-<h1 style="margin:0 0 20px;font-size:24px;">Tasks</h1>
-<div class="card">
-  <table class="table">
-    <thead><tr><th>Task</th><th>Priority</th><th>Due Date</th><th>Status</th><th class="text-right">Action</th></tr></thead>
-    <tbody>
-      {% for task in tasks %}
-        <tr>
-          <td style="font-weight:600;">{{ task.title }}</td>
-          <td>{{ task.get_priority_display }}</td>
-          <td class="tabular-nums">{{ task.due_date|default:"—" }}{% if task.is_overdue %} (Overdue){% endif %}</td>
-          <td>{{ task.get_status_display }}</td>
-          <td class="text-right">
-            <form method="post" action="{% url 'tasks:toggle' task.id %}" style="display:inline;">
-              {% csrf_token %}
-              <button type="submit" class="btn btn-secondary">{% if task.status == "completed" %}Reopen{% else %}Complete{% endif %}</button>
-            </form>
-          </td>
-        </tr>
-      {% empty %}
-        <tr><td colspan="5" class="text-muted">No tasks found.</td></tr>
+<div class="page-header">
+  <h1 class="page-title">{% trans "Tasks" %}</h1>
+  <form method="get" style="display:flex;gap:8px;">
+    <select name="status" class="select select-compact" onchange="this.form.submit()">
+      <option value="">{% trans "All statuses" %}</option>
+      {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
-    </tbody>
-  </table>
+    </select>
+  </form>
+</div>
+
+<details class="card create-panel" style="margin-bottom:20px;">
+  <summary class="card-header">
+    <strong>{% trans "Add Task" %}</strong>
+    <span class="btn btn-primary btn-sm">+ {% trans "New Task" %}</span>
+  </summary>
+  <form method="post" action="{% url 'tasks:create' %}" class="card-body form-grid">
+    {% csrf_token %}
+    <div>
+      <label class="field-label">{% trans "Task" %} *</label>
+      <input name="title" required class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Priority" %}</label>
+      <select name="priority" class="select">
+        {% for value, label in priority_choices %}
+          <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Due Date" %}</label>
+      <input name="due_date" type="date" class="input" />
+    </div>
+    <div style="grid-column: 1 / -1;">
+      <label class="field-label">{% trans "Notes" %}</label>
+      <textarea name="description" rows="2" class="textarea"></textarea>
+    </div>
+    <div style="grid-column: 1 / -1;">
+      <button type="submit" class="btn btn-primary">{% trans "Save Task" %}</button>
+    </div>
+  </form>
+</details>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Task" %}</th>
+          <th>{% trans "Priority" %}</th>
+          <th>{% trans "Due Date" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th class="text-end">{% trans "Action" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+          <tr>
+            <td style="font-weight:600;">{{ task.title }}</td>
+            <td>{{ task.get_priority_display }}</td>
+            <td class="tabular-nums">{{ task.due_date|default:"—" }}{% if task.is_overdue %} ({% trans "Overdue" %}){% endif %}</td>
+            <td>{{ task.get_status_display }}</td>
+            <td class="text-end">
+              <form method="post" action="{% url 'tasks:toggle' task.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-secondary btn-sm">{% if task.status == "completed" %}{% trans "Reopen" %}{% else %}{% trans "Complete" %}{% endif %}</button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-muted">{% trans "No tasks found." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
 {% endblock %}

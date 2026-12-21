@@ -1,49 +1,135 @@
 {% extends "base.html" %}
-{% block title %}Customers — ZenoCRM{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Customers" %} — ZenoCRM{% endblock %}
 {% block content %}
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
-  <h1 style="margin:0;font-size:24px;">Customers</h1>
-  <form method="get" style="display:flex;gap:8px;">
-    <input name="q" value="{{ search }}" class="input" placeholder="Search people or companies" />
-    <button type="submit" class="btn btn-secondary">Search</button>
+<div class="page-header">
+  <h1 class="page-title">{% trans "Customers" %}</h1>
+  <form method="get" style="display:flex;gap:8px;max-width:340px;width:100%;">
+    <input name="q" value="{{ search }}" class="input" placeholder="{% trans 'Search people or companies' %}" />
+    <button type="submit" class="btn btn-secondary">{% trans "Search" %}</button>
   </form>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;">
+<div class="split-grid" style="margin-bottom:20px;">
+  <details class="card create-panel">
+    <summary class="card-header">
+      <strong>{% trans "Add Person" %}</strong>
+      <span class="btn btn-primary btn-sm">+ {% trans "New Person" %}</span>
+    </summary>
+    <form method="post" action="{% url 'customers:person_create' %}" class="card-body form-grid">
+      {% csrf_token %}
+      <div>
+        <label class="field-label">{% trans "First name" %} *</label>
+        <input name="first_name" required class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Last name" %}</label>
+        <input name="last_name" class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Email" %}</label>
+        <input name="email" type="email" class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Phone" %}</label>
+        <input name="phone" class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Job title" %}</label>
+        <input name="job_title" class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Company" %}</label>
+        <select name="company_id" class="select">
+          <option value="">{% trans "None" %}</option>
+          {% for company in companies %}
+            <option value="{{ company.id }}">{{ company.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit" class="btn btn-primary">{% trans "Save Person" %}</button>
+      </div>
+    </form>
+  </details>
+
+  <details class="card create-panel">
+    <summary class="card-header">
+      <strong>{% trans "Add Company" %}</strong>
+      <span class="btn btn-primary btn-sm">+ {% trans "New Company" %}</span>
+    </summary>
+    <form method="post" action="{% url 'customers:company_create' %}" class="card-body form-grid">
+      {% csrf_token %}
+      <div>
+        <label class="field-label">{% trans "Company name" %} *</label>
+        <input name="name" required class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Industry" %}</label>
+        <input name="industry" class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Email" %}</label>
+        <input name="email" type="email" class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Phone" %}</label>
+        <input name="phone" class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "City" %}</label>
+        <input name="city" class="input" />
+      </div>
+      <div>
+        <label class="field-label">{% trans "Website" %}</label>
+        <input name="website" type="url" class="input" placeholder="https://" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit" class="btn btn-primary">{% trans "Save Company" %}</button>
+      </div>
+    </form>
+  </details>
+</div>
+
+<div class="split-grid">
   <div class="card">
-    <div class="card-header"><strong>People ({{ people|length }})</strong></div>
-    <table class="table">
-      <thead><tr><th>Name</th><th>Email</th><th>Job Title</th></tr></thead>
-      <tbody>
-        {% for person in people %}
-          <tr>
-            <td><a href="{% url 'customers:person_detail' person.id %}" style="font-weight:600;">{{ person.full_name }}</a></td>
-            <td>{{ person.email|default:"—" }}</td>
-            <td>{{ person.job_title|default:"—" }}</td>
-          </tr>
-        {% empty %}
-          <tr><td colspan="3" class="text-muted">No people found.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="card-header"><strong>{% trans "People" %} ({{ people|length }})</strong></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>{% trans "Name" %}</th><th>{% trans "Email" %}</th><th>{% trans "Job Title" %}</th></tr></thead>
+        <tbody>
+          {% for person in people %}
+            <tr>
+              <td><a href="{% url 'customers:person_detail' person.id %}" style="font-weight:600;">{{ person.full_name }}</a></td>
+              <td>{{ person.email|default:"—" }}</td>
+              <td>{{ person.job_title|default:"—" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="text-muted">{% trans "No people found." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="card">
-    <div class="card-header"><strong>Companies ({{ companies|length }})</strong></div>
-    <table class="table">
-      <thead><tr><th>Name</th><th>Industry</th><th>City</th></tr></thead>
-      <tbody>
-        {% for company in companies %}
-          <tr>
-            <td><a href="{% url 'customers:company_detail' company.id %}" style="font-weight:600;">{{ company.name }}</a></td>
-            <td>{{ company.industry|default:"—" }}</td>
-            <td>{{ company.city|default:"—" }}</td>
-          </tr>
-        {% empty %}
-          <tr><td colspan="3" class="text-muted">No companies found.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="card-header"><strong>{% trans "Companies" %} ({{ companies|length }})</strong></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>{% trans "Name" %}</th><th>{% trans "Industry" %}</th><th>{% trans "City" %}</th></tr></thead>
+        <tbody>
+          {% for company in companies %}
+            <tr>
+              <td><a href="{% url 'customers:company_detail' company.id %}" style="font-weight:600;">{{ company.name }}</a></td>
+              <td>{{ company.industry|default:"—" }}</td>
+              <td>{{ company.city|default:"—" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="text-muted">{% trans "No companies found." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 {% endblock %}

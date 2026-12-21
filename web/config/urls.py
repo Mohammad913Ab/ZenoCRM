@@ -8,6 +8,7 @@ from apps.dashboard.views import health_check_view
 
 urlpatterns = [
     path("health/", health_check_view, name="health"),
+    path("i18n/", include("django.conf.urls.i18n")),
     path("admin/", admin.site.urls),
     path("accounts/", include("apps.accounts.urls")),
     path("organizations/", include("apps.organizations.urls")),

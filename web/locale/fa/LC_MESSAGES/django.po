@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ZenoCRM 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:00+0000\n"
+"PO-Revision-Date: 2026-12-20 20:00+0000\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Dashboard"
+msgstr "داشبورد"
+
+msgid "Customers"
+msgstr "مشتریان"
+
+msgid "Leads"
+msgstr "سرنخ‌ها"
+
+msgid "Sales Pipeline"
+msgstr "قیف فروش"
+
+msgid "Activities"
+msgstr "فعالیت‌ها"
+
+msgid "Tasks"
+msgstr "وظایف"
+
+msgid "Organizations"
+msgstr "سازمان‌ها"
+
+msgid "Team"
+msgstr "تیم و کارمندان"
+
+msgid "More"
+msgstr "بیشتر"
+
+msgid "Role"
+msgstr "نقش"
+
+msgid "Sign out"
+msgstr "خروج"
+
+msgid "Sign in"
+msgstr "ورود"
+
+msgid "Sign in to ZenoCRM"
+msgstr "ورود به ZenoCRM"
+
+msgid "Create your ZenoCRM workspace"
+msgstr "ایجاد فضای کاری ZenoCRM"
+
+msgid "Create workspace"
+msgstr "ایجاد فضای کاری"
+
+msgid "Create"
+msgstr "ایجاد"
+
+msgid "Add"
+msgstr "افزودن"
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Cancel"
+msgstr "انصراف"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "Theme"
+msgstr "تغییر تم"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Overview"
+msgstr "نمای کلی"
+
+msgid "Total Customers"
+msgstr "مجموع مشتریان"
+
+msgid "New Leads"
+msgstr "سرنخ‌های جدید"
+
+msgid "Active Deals"
+msgstr "فرصت‌های فعال"
+
+msgid "Won / Lost"
+msgstr "موفق / ناموفق"
+
+msgid "Lead Conversion"
+msgstr "نرخ تبدیل سرنخ"
+
+msgid "Overdue Tasks"
+msgstr "وظایف عقب‌افتاده"
+
+msgid "Recent Activities"
+msgstr "فعالیت‌های اخیر"
+
+msgid "View all"
+msgstr "مشاهده همه"
+
+msgid "No activities recorded yet."
+msgstr "هنوز فعالیتی ثبت نشده است."
+
+msgid "People"
+msgstr "افراد"
+
+msgid "Companies"
+msgstr "شرکت‌ها"
+
+msgid "Add Person"
+msgstr "افزودن شخص"
+
+msgid "Add Company"
+msgstr "افزودن شرکت"
+
+msgid "Add Lead"
+msgstr "افزودن سرنخ"
+
+msgid "Add Deal"
+msgstr "افزودن فرصت فروش"
+
+msgid "Log Activity"
+msgstr "ثبت فعالیت"
+
+msgid "Add Task"
+msgstr "افزودن وظیفه"
+
+msgid "Add Employee"
+msgstr "افزودن کارمند"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "First name"
+msgstr "نام"
+
+msgid "Last name"
+msgstr "نام خانوادگی"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Work email"
+msgstr "ایمیل کاری"
+
+msgid "Password"
+msgstr "رمز عبور"
+
+msgid "Initial password"
+msgstr "رمز عبور اولیه"
+
+msgid "Phone"
+msgstr "شماره تماس"
+
+msgid "Job Title"
+msgstr "عنوان شغلی"
+
+msgid "Company"
+msgstr "شرکت"
+
+msgid "Industry"
+msgstr "صنعت"
+
+msgid "City"
+msgstr "شهر"
+
+msgid "Website"
+msgstr "وب‌سایت"
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Contact"
+msgstr "مخاطب"
+
+msgid "Source"
+msgstr "منبع"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Action"
+msgstr "عملیات"
+
+msgid "Convert"
+msgstr "تبدیل"
+
+msgid "Amount"
+msgstr "مبلغ"
+
+msgid "Stage"
+msgstr "مرحله"
+
+msgid "Expected close date"
+msgstr "تاریخ احتمالی بسته شدن"
+
+msgid "Lost reason required"
+msgstr "دلیل شکست الزامی است"
+
+msgid "Type"
+msgstr "نوع"
+
+msgid "Subject"
+msgstr "موضوع"
+
+msgid "Description"
+msgstr "توضیحات"
+
+msgid "Actor"
+msgstr "ثبت‌کننده"
+
+msgid "When"
+msgstr "زمان"
+
+msgid "Task"
+msgstr "وظیفه"
+
+msgid "Priority"
+msgstr "اولویت"
+
+msgid "Due Date"
+msgstr "سررسید"
+
+msgid "Complete"
+msgstr "تکمیل"
+
+msgid "Reopen"
+msgstr "بازگشایی"
+
+msgid "Overdue"
+msgstr "عقب‌افتاده"
+
+msgid "Activities Timeline"
+msgstr "خط زمانی فعالیت‌ها"
+
+msgid "Active Workspace Members"
+msgstr "اعضای فضای کاری فعال"
+
+msgid "Organization name"
+msgstr "نام سازمان"
+
+msgid "New organization name"
+msgstr "نام سازمان جدید"
+
+msgid "Active"
+msgstr "فعال"
+
+msgid "Inactive"
+msgstr "غیرفعال"
+
+msgid "Activate"
+msgstr "فعال‌سازی"
+
+msgid "Deactivate"
+msgstr "غیرفعال‌سازی"
+
+msgid "User"
+msgstr "کاربر"
+
+msgid "Owner"
+msgstr "مالک"
+
+msgid "Admin"
+msgstr "مدیر ارشد"
+
+msgid "Manager"
+msgstr "مدیر"
+
+msgid "Member"
+msgstr "کارمند"
+
+msgid "No people found."
+msgstr "شخصی یافت نشد."
+
+msgid "No companies found."
+msgstr "شرکتی یافت نشد."
+
+msgid "No leads found."
+msgstr "سرنخی یافت نشد."
+
+msgid "No deals"
+msgstr "بدون فرصت فروش"
+
+msgid "No tasks found."
+msgstr "وظیفه‌ای یافت نشد."
+
+msgid "No members found."
+msgstr "عضوی یافت نشد."
+
+msgid "No companies linked."
+msgstr "شرکتی متصل نشده است."
+
+msgid "No contacts linked."
+msgstr "مخاطبی متصل نشده است."
+
+msgid "Search people or companies"
+msgstr "جستجوی افراد یا شرکت‌ها"
+
+msgid "Need a workspace?"
+msgstr "فضای کاری ندارید؟"
+
+msgid "Create an account"
+msgstr "ساخت حساب کاربری"
+
+msgid "Already have an account?"
+msgstr "حساب کاربری دارید؟"
+
+msgid "Create your first organization"
+msgstr "اولین سازمان خود را بسازید"
+
+msgid "Every record in ZenoCRM belongs to an isolated organization workspace."
+msgstr "هر رکورد در ZenoCRM متعلق به یک فضای کاری سازمانی کاملاً مجزا است."
+
+msgid "Active organization"
+msgstr "سازمان فعال"
+
+msgid "Switch organization"
+msgstr "تغییر سازمان"
+
+msgid "Notes"
+msgstr "یادداشت‌ها"
+
+msgid "Qualification"
+msgstr "ارزیابی"
+
+msgid "Proposal"
+msgstr "پیشنهاد"
+
+msgid "Negotiation"
+msgstr "مذاکره"
+
+msgid "Won"
+msgstr "موفق"
+
+msgid "Lost"
+msgstr "ناموفق"
+
+msgid "New"
+msgstr "جدید"
+
+msgid "Contacted"
+msgstr "تماس گرفته شده"
+
+msgid "Qualified"
+msgstr "واجد شرایط"
+
+msgid "Disqualified"
+msgstr "رد شده"
+
+msgid "Converted"
+msgstr "تبدیل شده"
+
+msgid "Manual"
+msgstr "دستی"
+
+msgid "Referral"
+msgstr "معرفی"
+
+msgid "Other"
+msgstr "سایر"
+
+msgid "Call"
+msgstr "تماس"
+
+msgid "Meeting"
+msgstr "جلسه"
+
+msgid "Note"
+msgstr "یادداشت"
+
+msgid "Interaction"
+msgstr "تعامل"
+
+msgid "Low"
+msgstr "کم"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "High"
+msgstr "زیاد"
+
+msgid "Open"
+msgstr "باز"
+
+msgid "In Progress"
+msgstr "در حال انجام"
+
+msgid "Completed"
+msgstr "تکمیل شده"
+
+msgid "Linked Companies"
+msgstr "شرکت‌های متصل"
+
+msgid "Related Contacts"
+msgstr "مخاطبین مرتبط"
+
+msgid "Update role"
+msgstr "به‌روزرسانی نقش"
+
+msgid "Employee added to workspace."
+msgstr "کارمند به فضای کاری اضافه شد."
+
+msgid "Member role updated."
+msgstr "نقش عضو به‌روزرسانی شد."
+
+msgid "Member status updated."
+msgstr "وضعیت عضو به‌روزرسانی شد."
+
+msgid "people"
+msgstr "شخص"
+
+msgid "companies"
+msgstr "شرکت"
+
+msgid "pipeline"
+msgstr "قیف فروش"
+
+msgid "overview"
+msgstr "نمای کلی"
+
+msgid "No company"
+msgstr "بدون شرکت"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "Pipeline"
+msgstr "قیف"
+
+msgid "Mobile navigation"
+msgstr "منوی موبایل"
+
+msgid "Main navigation"
+msgstr "منوی اصلی"
+
+msgid "More navigation and settings"
+msgstr "سایر بخش‌ها و تنظیمات"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "Toggle theme"
+msgstr "تغییر حالت روشن/تیره"
+
+msgid "None"
+msgstr "هیچ‌کدام"
+
+msgid "Filter"
+msgstr "فیلتر"
+
+msgid "All statuses"
+msgstr "همه وضعیت‌ها"
+
+msgid "All types"
+msgstr "همه نوع‌ها"
+
+msgid "Search leads"
+msgstr "جستجوی سرنخ‌ها"
+
+msgid "New Person"
+msgstr "شخص جدید"
+
+msgid "Save Person"
+msgstr "ذخیره شخص"
+
+msgid "New Company"
+msgstr "شرکت جدید"
+
+msgid "Save Company"
+msgstr "ذخیره شرکت"
+
+msgid "Company name"
+msgstr "نام شرکت"
+
+msgid "New Lead"
+msgstr "سرنخ جدید"
+
+msgid "Save Lead"
+msgstr "ذخیره سرنخ"
+
+msgid "New Deal"
+msgstr "فرصت جدید"
+
+msgid "Save Deal"
+msgstr "ذخیره فرصت"
+
+msgid "New Activity"
+msgstr "فعالیت جدید"
+
+msgid "Save Activity"
+msgstr "ذخیره فعالیت"
+
+msgid "New Task"
+msgstr "وظیفه جدید"
+
+msgid "Save Task"
+msgstr "ذخیره وظیفه"
+
+msgid "Organizations & Team"
+msgstr "سازمان‌ها و تیم"
+
+msgid "Create Organization"
+msgstr "ایجاد سازمان"
+
+msgid "Employee"
+msgstr "کارمند"
+
+msgid "Actions"
+msgstr "عملیات"
+
+msgid "You"
+msgstr "شما"
+
+msgid "Primary owner"
+msgstr "مالک اصلی"
+
+msgid "Optional (min 8 chars)"
+msgstr "اختیاری (حداقل ۸ کاراکتر)"
+
+msgid "Date"
+msgstr "تاریخ"
+
+msgid "Job title"
+msgstr "عنوان شغلی"
+
+msgid "Individual Contact"
+msgstr "مخاطب شخصی"
+
+msgid "No email"
+msgstr "بدون ایمیل"
+
+msgid "No phone"
+msgstr "بدون تلفن"
+
+msgid "Industry unspecified"
+msgstr "صنعت نامشخص"
+
+msgid "No city"
+msgstr "بدون شهر"
+
+msgid "No website"
+msgstr "بدون وب‌سایت"
+
+msgid "Acme Corp"
+msgstr "شرکت نمونه"
+
+msgid "Create Workspace"
+msgstr "ایجاد فضای کاری"
+
+msgid "Organization name is required."
+msgstr "نام سازمان الزامی است."
+
+msgid "Workspace '%(name)s' created."
+msgstr "فضای کاری «%(name)s» ایجاد شد."
+
+msgid "Switched to '%(name)s'."
+msgstr "فضای کاری به «%(name)s» تغییر کرد."
+
+msgid "Access to the selected organization was denied."
+msgstr "دسترسی به سازمان انتخاب‌شده مجاز نیست."
+
+msgid "You do not belong to the requested organization."
+msgstr "شما عضو سازمان درخواستی نیستید."
+
+msgid "You do not have permission to assign or manage this role."
+msgstr "شما مجوز تخصیص یا مدیریت این نقش را ندارید."
+
+msgid "Email address is required."
+msgstr "آدرس ایمیل الزامی است."
+
+msgid "Invalid role selected."
+msgstr "نقش انتخاب‌شده نامعتبر است."
+
+msgid "Password must be at least 8 characters long."
+msgstr "رمز عبور باید حداقل ۸ کاراکتر باشد."
+
+msgid "This user is already an active member of the organization."
+msgstr "این کاربر در حال حاضر عضو فعال سازمان است."
+
+msgid "Member not found in the active organization."
+msgstr "عضو در سازمان فعال یافت نشد."
+
+msgid "You cannot change the role of a member at or above your level."
+msgstr "نمی‌توانید نقش عضوی هم‌سطح یا بالاتر از خود را تغییر دهید."
+
+msgid "Cannot demote the last active owner of the organization."
+msgstr "نمی‌توان آخرین مالک فعال سازمان را تنزل نقش داد."
+
+msgid "You cannot deactivate your own membership."
+msgstr "نمی‌توانید عضویت خودتان را غیرفعال کنید."
+
+msgid "Cannot deactivate the last active owner of the organization."
+msgstr "نمی‌توان آخرین مالک فعال سازمان را غیرفعال کرد."
+
+msgid "Employee '%(email)s' created and added to the workspace."
+msgstr "کارمند «%(email)s» ساخته شد و به فضای کاری اضافه گردید."
+
+msgid "Existing user '%(email)s' added to the workspace."
+msgstr "کاربر موجود «%(email)s» به فضای کاری اضافه شد."
+
+msgid "Updated role for '%(email)s' to %(role)s."
+msgstr "نقش «%(email)s» به %(role)s تغییر یافت."
+
+msgid "Member '%(email)s' reactivated."
+msgstr "عضو «%(email)s» دوباره فعال شد."
+
+msgid "Member '%(email)s' deactivated."
+msgstr "عضو «%(email)s» غیرفعال شد."
+
+msgid "First name is required."
+msgstr "نام الزامی است."
+
+msgid "Person created."
+msgstr "شخص با موفقیت ثبت شد."
+
+msgid "Company name is required."
+msgstr "نام شرکت الزامی است."
+
+msgid "Company created."
+msgstr "شرکت با موفقیت ثبت شد."
+
+msgid "Lead title is required."
+msgstr "عنوان سرنخ الزامی است."
+
+msgid "Lead created."
+msgstr "سرنخ با موفقیت ثبت شد."
+
+msgid "Lead status updated to %(status)s."
+msgstr "وضعیت سرنخ به %(status)s تغییر یافت."
+
+msgid "Lead converted (%(parts)s)."
+msgstr "سرنخ تبدیل شد (%(parts)s)."
+
+msgid "person"
+msgstr "شخص"
+
+msgid "company"
+msgstr "شرکت"
+
+msgid "Deal title is required."
+msgstr "عنوان فرصت فروش الزامی است."
+
+msgid "Enter a valid numeric amount."
+msgstr "لطفاً یک مبلغ عددی معتبر وارد کنید."
+
+msgid "Deal created."
+msgstr "فرصت فروش با موفقیت ثبت شد."
+
+msgid "Deal moved to %(stage)s."
+msgstr "فرصت فروش به مرحله %(stage)s منتقل شد."
+
+msgid "Subject is required."
+msgstr "موضوع الزامی است."
+
+msgid "Activity recorded."
+msgstr "فعالیت با موفقیت ثبت شد."
+
+msgid "Task title is required."
+msgstr "عنوان وظیفه الزامی است."
+
+msgid "Task created."
+msgstr "وظیفه با موفقیت ثبت شد."
+

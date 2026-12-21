@@ -47,6 +47,34 @@ def create_lead(
 
 
 @transaction.atomic
+def update_lead_status(*, organization, lead_id, status: str) -> Lead:
+    """Update a non-converted lead's workflow status inside the active organization."""
+    allowed_statuses = {
+        Lead.Status.NEW,
+        Lead.Status.CONTACTED,
+        Lead.Status.QUALIFIED,
+        Lead.Status.DISQUALIFIED,
+    }
+    if status not in allowed_statuses:
+        raise InvalidLeadConversionError("Invalid lead status selected.")
+
+    lead = (
+        Lead.objects.select_for_update()
+        .for_organization(organization)
+        .filter(pk=lead_id)
+        .first()
+    )
+    if lead is None:
+        raise TenantAccessDeniedError("Lead not found in the active organization.")
+    if lead.status == Lead.Status.CONVERTED:
+        raise InvalidLeadConversionError("Converted leads cannot change status.")
+
+    lead.status = status
+    lead.save(update_fields=["status", "updated_at"])
+    return lead
+
+
+@transaction.atomic
 def convert_lead_to_customer(
     *,
     organization,

@@ -1,8 +1,44 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}Sales Pipeline — ZenoCRM{% endblock %}
+{% load static i18n %}
+{% block title %}{% trans "Sales Pipeline" %} — ZenoCRM{% endblock %}
 {% block content %}
-<h1 style="margin:0 0 20px;font-size:24px;">Sales Pipeline</h1>
+<div class="page-header">
+  <h1 class="page-title">{% trans "Sales Pipeline" %}</h1>
+</div>
+
+<details class="card create-panel" style="margin-bottom:20px;">
+  <summary class="card-header">
+    <strong>{% trans "Add Deal" %}</strong>
+    <span class="btn btn-primary btn-sm">+ {% trans "New Deal" %}</span>
+  </summary>
+  <form method="post" action="{% url 'sales:deal_create' %}" class="card-body form-grid">
+    {% csrf_token %}
+    <div>
+      <label class="field-label">{% trans "Title" %} *</label>
+      <input name="title" required class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Amount" %}</label>
+      <input name="amount" type="number" step="0.01" min="0" value="0" class="input tabular-nums" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Stage" %}</label>
+      <select name="stage" class="select">
+        {% for value, label in stage_choices %}
+          <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Expected close date" %}</label>
+      <input name="expected_close_date" type="date" class="input" />
+    </div>
+    <div style="grid-column: 1 / -1;">
+      <button type="submit" class="btn btn-primary">{% trans "Save Deal" %}</button>
+    </div>
+  </form>
+</details>
+
 <div class="kanban-grid">
   {% for col in columns %}
     <div class="card">
@@ -21,12 +57,12 @@
               {% endfor %}
             </select>
             <div class="js-lost-reason-row" style="display:none;margin-top:8px;">
-              <input type="text" class="input js-lost-reason-input" placeholder="Lost reason required" />
+              <input type="text" class="input js-lost-reason-input" placeholder="{% trans 'Lost reason required' %}" />
             </div>
             <div class="js-deal-error" style="display:none;color:#dc2626;font-size:12px;margin-top:6px;"></div>
           </div>
         {% empty %}
-          <div class="text-muted" style="font-size:12px;">No deals</div>
+          <div class="text-muted" style="font-size:12px;">{% trans "No deals" %}</div>
         {% endfor %}
       </div>
     </div>

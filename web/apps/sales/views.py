@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.core.exceptions import InvalidDealTransitionError, TenantAccessDeniedError
@@ -31,13 +32,13 @@ def pipeline_view(request):
 def deal_create_view(request):
     title = request.POST.get("title", "").strip()
     if not title:
-        messages.error(request, "Deal title is required.")
+        messages.error(request, _("Deal title is required."))
         return redirect("sales:pipeline")
 
     try:
         amount = Decimal(request.POST.get("amount") or "0")
     except InvalidOperation:
-        messages.error(request, "Enter a valid numeric amount.")
+        messages.error(request, _("Enter a valid numeric amount."))
         return redirect("sales:pipeline")
 
     create_deal(
@@ -49,7 +50,7 @@ def deal_create_view(request):
         owner=request.user,
         notes=request.POST.get("notes", ""),
     )
-    messages.success(request, "Deal created.")
+    messages.success(request, _("Deal created."))
     return redirect("sales:pipeline")
 
 
@@ -83,5 +84,8 @@ def deal_stage_update_view(request, deal_id):
                 "closed_at": deal.closed_at.isoformat() if deal.closed_at else None,
             }
         )
-    messages.success(request, f"Deal moved to {deal.get_stage_display()}.")
+    messages.success(
+        request,
+        _("Deal moved to %(stage)s.") % {"stage": deal.get_stage_display()},
+    )
     return redirect("sales:pipeline")

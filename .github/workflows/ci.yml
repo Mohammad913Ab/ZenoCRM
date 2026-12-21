@@ -64,7 +64,7 @@ jobs:
         run: python manage.py check
 
       - name: Generate migrations
-        run: python manage.py makemigrations --noinput
+        run: python manage.py makemigrations --noinput accounts organizations customers leads sales activities tasks integrations
 
       - name: Run pytest with coverage
         run: pytest --cov=apps --cov-report=term-missing --cov-report=xml

@@ -1,14 +1,15 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.core.exceptions import InvalidLeadConversionError, TenantAccessDeniedError
-from apps.core.permissions import require_organization_role
+from apps.core.permissions import has_min_role, require_organization_role
 
 from .models import Lead
 from .selectors import list_leads
-from .services import convert_lead_to_customer, create_lead
+from .services import convert_lead_to_customer, create_lead, update_lead_status
 
 
 @login_required
@@ -21,14 +22,23 @@ def lead_list_view(request):
         status=status_filter,
         search=search,
     )
+    editable_status_choices = [
+        (value, label)
+        for value, label in Lead.Status.choices
+        if value != Lead.Status.CONVERTED
+    ]
+    membership = getattr(request, "organization_membership", None)
     return render(
         request,
         "pages/leads.html",
         {
             "leads": leads,
             "status_choices": Lead.Status.choices,
+            "editable_status_choices": editable_status_choices,
+            "source_choices": Lead.Source.choices,
             "status_filter": status_filter,
             "search": search,
+            "can_convert": has_min_role(membership, "manager"),
         },
     )
 
@@ -39,7 +49,7 @@ def lead_list_view(request):
 def lead_create_view(request):
     title = request.POST.get("title", "").strip()
     if not title:
-        messages.error(request, "Lead title is required.")
+        messages.error(request, _("Lead title is required."))
         return redirect("leads:list")
 
     create_lead(
@@ -55,7 +65,28 @@ def lead_create_view(request):
         notes=request.POST.get("notes", ""),
         assigned_to=request.user,
     )
-    messages.success(request, "Lead created.")
+    messages.success(request, _("Lead created."))
+    return redirect("leads:list")
+
+
+@login_required
+@require_organization_role("member")
+@require_POST
+def lead_status_view(request, lead_id):
+    new_status = request.POST.get("status", "").strip()
+    try:
+        lead = update_lead_status(
+            organization=request.organization,
+            lead_id=lead_id,
+            status=new_status,
+        )
+        messages.success(
+            request,
+            _("Lead status updated to %(status)s.")
+            % {"status": lead.get_status_display()},
+        )
+    except (InvalidLeadConversionError, TenantAccessDeniedError) as exc:
+        messages.error(request, str(exc))
     return redirect("leads:list")
 
 
@@ -71,8 +102,11 @@ def lead_convert_view(request, lead_id):
             existing_person_id=request.POST.get("person_id") or None,
             existing_company_id=request.POST.get("company_id") or None,
         )
-        parts = [label for label, obj in [("person", person), ("company", company)] if obj]
-        messages.success(request, f"Lead converted ({', '.join(parts)}).")
+        parts = [label for label, obj in [(_("person"), person), (_("company"), company)] if obj]
+        messages.success(
+            request,
+            _("Lead converted (%(parts)s).") % {"parts": ", ".join(parts)},
+        )
     except (InvalidLeadConversionError, TenantAccessDeniedError) as exc:
         messages.error(request, str(exc))
     return redirect("leads:list")

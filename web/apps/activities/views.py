@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.core.permissions import require_organization_role
@@ -35,7 +36,7 @@ def activity_list_view(request):
 def activity_create_view(request):
     subject = request.POST.get("subject", "").strip()
     if not subject:
-        messages.error(request, "Subject is required.")
+        messages.error(request, _("Subject is required."))
         return redirect("activities:list")
 
     log_activity(
@@ -45,5 +46,5 @@ def activity_create_view(request):
         description=request.POST.get("description", ""),
         actor=request.user,
     )
-    messages.success(request, "Activity recorded.")
+    messages.success(request, _("Activity recorded."))
     return redirect("activities:list")

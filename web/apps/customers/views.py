@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.core.permissions import require_organization_role
@@ -34,7 +35,7 @@ def customer_list_view(request):
 def person_create_view(request):
     first_name = request.POST.get("first_name", "").strip()
     if not first_name:
-        messages.error(request, "First name is required.")
+        messages.error(request, _("First name is required."))
         return redirect("customers:list")
 
     company = None
@@ -56,7 +57,7 @@ def person_create_view(request):
         assigned_to=request.user,
         company=company,
     )
-    messages.success(request, "Person created.")
+    messages.success(request, _("Person created."))
     return redirect("customers:list")
 
 
@@ -66,7 +67,7 @@ def person_create_view(request):
 def company_create_view(request):
     name = request.POST.get("name", "").strip()
     if not name:
-        messages.error(request, "Company name is required.")
+        messages.error(request, _("Company name is required."))
         return redirect("customers:list")
 
     create_company(
@@ -81,7 +82,7 @@ def company_create_view(request):
         notes=request.POST.get("notes", ""),
         assigned_to=request.user,
     )
-    messages.success(request, "Company created.")
+    messages.success(request, _("Company created."))
     return redirect("customers:list")
 
 

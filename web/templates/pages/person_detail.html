@@ -1,15 +1,16 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}{{ person.full_name }} — ZenoCRM{% endblock %}
 {% block content %}
 <div class="card card-body">
   <h1 style="margin:0 0 8px;font-size:22px;">{{ person.full_name }}</h1>
-  <p class="text-muted" style="margin:0 0 16px;">{{ person.job_title|default:"Individual Contact" }} · {{ person.email|default:"No email" }} · {{ person.phone|default:"No phone" }}</p>
-  <h2 style="font-size:15px;margin:16px 0 8px;">Linked Companies</h2>
+  <p class="text-muted" style="margin:0 0 16px;">{{ person.job_title|default:_("Individual Contact") }} · {{ person.email|default:_("No email") }} · {{ person.phone|default:_("No phone") }}</p>
+  <h2 style="font-size:15px;margin:16px 0 8px;">{% trans "Linked Companies" %}</h2>
   <ul>
     {% for rel in person.company_relations.all %}
       <li><a href="{% url 'customers:company_detail' rel.company.id %}">{{ rel.company.name }}</a> {% if rel.role_title %}({{ rel.role_title }}){% endif %}</li>
     {% empty %}
-      <li class="text-muted">No companies linked.</li>
+      <li class="text-muted">{% trans "No companies linked." %}</li>
     {% endfor %}
   </ul>
 </div>

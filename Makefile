@@ -26,12 +26,14 @@ down:
 logs:
 	docker compose logs -f --tail=100
 
+MODEL_APPS = accounts organizations customers leads sales activities tasks integrations
+
 migrate:
-	docker compose exec web python manage.py makemigrations --noinput
+	docker compose exec web python manage.py makemigrations --noinput $(MODEL_APPS)
 	docker compose exec web python manage.py migrate --noinput
 
 makemigrations:
-	docker compose exec web python manage.py makemigrations
+	docker compose exec web python manage.py makemigrations $(MODEL_APPS)
 
 collectstatic:
 	docker compose exec web python manage.py collectstatic --noinput
