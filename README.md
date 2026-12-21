@@ -86,7 +86,7 @@ ZenoCRM/
    make up
    ```
 
-3. Apply migrations, collect static files, and create a platform superuser:
+3. Generate and apply migrations, collect static files, and create a platform superuser (generated migration files are gitignored and created locally during setup):
 
    ```bash
    make migrate

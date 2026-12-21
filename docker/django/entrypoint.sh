@@ -2,6 +2,7 @@
 set -e
 
 if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
+    python manage.py makemigrations --noinput
     python manage.py migrate --noinput
 fi
 

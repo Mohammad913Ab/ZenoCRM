@@ -6,7 +6,7 @@ help:
 	@echo "  up              Start all services in detached mode"
 	@echo "  down            Stop all services"
 	@echo "  logs            Tail container logs"
-	@echo "  migrate         Apply Django database migrations"
+	@echo "  migrate         Generate and apply Django database migrations"
 	@echo "  makemigrations  Generate new Django migrations"
 	@echo "  collectstatic   Collect static files"
 	@echo "  test            Run pytest suite inside web container"
@@ -27,7 +27,8 @@ logs:
 	docker compose logs -f --tail=100
 
 migrate:
-	docker compose exec web python manage.py migrate
+	docker compose exec web python manage.py makemigrations --noinput
+	docker compose exec web python manage.py migrate --noinput
 
 makemigrations:
 	docker compose exec web python manage.py makemigrations
