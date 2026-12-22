@@ -673,3 +673,231 @@ msgstr "عنوان وظیفه الزامی است."
 msgid "Task created."
 msgstr "وظیفه با موفقیت ثبت شد."
 
+
+msgid "System"
+msgstr "سیستم"
+
+msgid "Related"
+msgstr "مرتبط با"
+
+msgid "Details"
+msgstr "جزئیات"
+
+msgid "Deals"
+msgstr "فرصت‌های فروش"
+
+msgid "Lead Details"
+msgstr "جزئیات سرنخ"
+
+msgid "Deal Details"
+msgstr "جزئیات فرصت فروش"
+
+msgid "Task Details"
+msgstr "جزئیات وظیفه"
+
+msgid "Assigned to"
+msgstr "مسئول"
+
+msgid "Assignee"
+msgstr "مسئول"
+
+msgid "Assigned person"
+msgstr "شخص مسئول"
+
+msgid "Assigned group"
+msgstr "گروه مسئول"
+
+msgid "Assign to person"
+msgstr "تخصیص به شخص"
+
+msgid "Assign to group"
+msgstr "تخصیص به گروه"
+
+msgid "Update Assignment"
+msgstr "به‌روزرسانی تخصیص"
+
+msgid "Converted person"
+msgstr "شخص تبدیل‌شده"
+
+msgid "Converted company"
+msgstr "شرکت تبدیل‌شده"
+
+msgid "Update stage"
+msgstr "به‌روزرسانی مرحله"
+
+msgid "Lost reason"
+msgstr "دلیل شکست"
+
+msgid "Could not update deal stage."
+msgstr "به‌روزرسانی مرحله فرصت فروش انجام نشد."
+
+msgid "Filter activities"
+msgstr "فیلتر فعالیت‌ها"
+
+msgid "Filter tasks"
+msgstr "فیلتر وظایف"
+
+msgid "Clear filters"
+msgstr "پاک‌سازی فیلترها"
+
+msgid "Search activities"
+msgstr "جستجوی فعالیت‌ها"
+
+msgid "Search tasks"
+msgstr "جستجوی وظایف"
+
+msgid "All people"
+msgstr "همه افراد"
+
+msgid "All companies"
+msgstr "همه شرکت‌ها"
+
+msgid "All tasks"
+msgstr "همه وظایف"
+
+msgid "All priorities"
+msgstr "همه اولویت‌ها"
+
+msgid "All assignees"
+msgstr "همه مسئولان"
+
+msgid "All groups"
+msgstr "همه گروه‌ها"
+
+msgid "Assigned to me"
+msgstr "واگذارشده به من"
+
+msgid "Unassigned"
+msgstr "بدون مسئول"
+
+msgid "Default sort"
+msgstr "مرتب‌سازی پیش‌فرض"
+
+msgid "Newest"
+msgstr "جدیدترین"
+
+msgid "Person"
+msgstr "شخص"
+
+msgid "Lead"
+msgstr "سرنخ"
+
+msgid "Deal"
+msgstr "فرصت فروش"
+
+msgid "Customer (optional)"
+msgstr "مشتری (اختیاری)"
+
+msgid "Deal (optional)"
+msgstr "فرصت فروش (اختیاری)"
+
+msgid "Person (optional)"
+msgstr "شخص (اختیاری)"
+
+msgid "Company (optional)"
+msgstr "شرکت (اختیاری)"
+
+msgid "Task (optional)"
+msgstr "وظیفه (اختیاری)"
+
+msgid "Lead (optional)"
+msgstr "سرنخ (اختیاری)"
+
+msgid "Pipeline by Stage"
+msgstr "قیف فروش بر اساس مرحله"
+
+msgid "Leads by Status"
+msgstr "سرنخ‌ها بر اساس وضعیت"
+
+msgid "Tasks Overview"
+msgstr "نمای کلی وظایف"
+
+msgid "Activities by Type"
+msgstr "فعالیت‌ها بر اساس نوع"
+
+msgid "Invalid role group selected."
+msgstr "گروه نقشی انتخاب‌شده نامعتبر است."
+
+msgid "Invalid task status selected."
+msgstr "وضعیت وظیفه انتخاب‌شده نامعتبر است."
+
+msgid "Task not found."
+msgstr "وظیفه یافت نشد."
+
+msgid "Task not found in the active organization."
+msgstr "وظیفه در سازمان فعال یافت نشد."
+
+msgid "Task status updated to %(status)s."
+msgstr "وضعیت وظیفه به %(status)s تغییر یافت."
+
+msgid "Task assignment updated."
+msgstr "تخصیص وظیفه به‌روزرسانی شد."
+
+msgid "Activity not found."
+msgstr "فعالیت یافت نشد."
+
+msgid "Related record does not belong to the active organization."
+msgstr "رکورد مرتبط متعلق به سازمان فعال نیست."
+
+msgid "Lead not found."
+msgstr "سرنخ یافت نشد."
+
+msgid "Lead not found in the active organization."
+msgstr "سرنخ در سازمان فعال یافت نشد."
+
+msgid "Invalid lead status selected."
+msgstr "وضعیت سرنخ انتخاب‌شده نامعتبر است."
+
+msgid "Converted leads cannot change status."
+msgstr "وضعیت سرنخ‌های تبدیل‌شده قابل تغییر نیست."
+
+msgid "Lead has already been converted."
+msgstr "این سرنخ قبلاً تبدیل شده است."
+
+msgid "Only qualified leads can be converted to customers."
+msgstr "فقط سرنخ‌های واجد شرایط قابل تبدیل به مشتری هستند."
+
+msgid "Selected company does not belong to the active organization."
+msgstr "شرکت انتخاب‌شده متعلق به سازمان فعال نیست."
+
+msgid "Selected person does not belong to the active organization."
+msgstr "شخص انتخاب‌شده متعلق به سازمان فعال نیست."
+
+msgid "Lead must include person or company details before conversion."
+msgstr "سرنخ قبل از تبدیل باید اطلاعات شخص یا شرکت داشته باشد."
+
+msgid "Deal not found."
+msgstr "فرصت فروش یافت نشد."
+
+msgid "Deal not found in the active organization."
+msgstr "فرصت فروش در سازمان فعال یافت نشد."
+
+msgid "Unsupported deal stage: %(stage)s"
+msgstr "مرحله فرصت فروش نامعتبر است: %(stage)s"
+
+msgid "Deal amount cannot be negative."
+msgstr "مبلغ فرصت فروش نمی‌تواند منفی باشد."
+
+msgid "A lost reason is required when marking a deal as Lost."
+msgstr "برای ثبت شکست فرصت فروش، وارد کردن دلیل الزامی است."
+
+msgid "Person does not belong to the active organization."
+msgstr "شخص متعلق به سازمان فعال نیست."
+
+msgid "Company does not belong to the active organization."
+msgstr "شرکت متعلق به سازمان فعال نیست."
+
+msgid "Both person and company must belong to the active organization."
+msgstr "شخص و شرکت هر دو باید متعلق به سازمان فعال باشند."
+
+msgid "Person not found."
+msgstr "شخص یافت نشد."
+
+msgid "Company not found."
+msgstr "شرکت یافت نشد."
+
+msgid "API"
+msgstr "API"
+
+msgid "Customer"
+msgstr "مشتری"

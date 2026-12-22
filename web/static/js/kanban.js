@@ -33,7 +33,8 @@
           window.location.reload();
         })
         .fail(function (xhr) {
-          var message = (xhr.responseJSON && xhr.responseJSON.error) || "Could not update deal stage.";
+          var fallback = $select.data("error-fallback") || "Could not update deal stage.";
+          var message = (xhr.responseJSON && xhr.responseJSON.error) || fallback;
           $select.closest("[data-deal-card]").find(".js-deal-error").text(message).show();
         });
     });

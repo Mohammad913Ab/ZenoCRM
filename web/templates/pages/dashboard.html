@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load static i18n %}
 {% block title %}{% trans "Dashboard" %} — ZenoCRM{% endblock %}
 {% block content %}
 <div class="page-header">
@@ -10,31 +10,82 @@
 </div>
 
 <div class="kpi-grid">
-  <div class="card card-body">
+  <a href="{% url 'customers:list' %}" class="card card-body">
     <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Total Customers" %}</div>
     <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.total_customers }}</div>
     <div class="text-muted" style="font-size:12px;margin-top:6px;">{{ metrics.total_people }} {% trans "people" %} · {{ metrics.total_companies }} {% trans "companies" %}</div>
-  </div>
-  <div class="card card-body">
+  </a>
+  <a href="{% url 'leads:list' %}?status=new" class="card card-body">
     <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "New Leads" %}</div>
     <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.new_leads }}</div>
-  </div>
-  <div class="card card-body">
+  </a>
+  <a href="{% url 'sales:pipeline' %}" class="card card-body">
     <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Active Deals" %}</div>
     <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.active_deals }}</div>
     <div class="text-muted tabular-nums" style="font-size:12px;margin-top:6px;">${{ metrics.pipeline_value|floatformat:0 }} {% trans "pipeline" %}</div>
-  </div>
-  <div class="card card-body">
+  </a>
+  <a href="{% url 'sales:pipeline' %}" class="card card-body">
     <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Won / Lost" %}</div>
     <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.won_deals }} / {{ metrics.lost_deals }}</div>
-  </div>
-  <div class="card card-body">
+  </a>
+  <a href="{% url 'leads:list' %}?status=converted" class="card card-body">
     <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Lead Conversion" %}</div>
     <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.conversion_rate }}%</div>
-  </div>
-  <div class="card card-body">
+  </a>
+  <a href="{% url 'tasks:list' %}?status=overdue" class="card card-body">
     <div class="text-muted" style="font-size:12px;font-weight:500;">{% trans "Overdue Tasks" %}</div>
     <div class="tabular-nums" style="font-size:26px;font-weight:700;margin-top:8px;line-height:1.2;">{{ metrics.overdue_tasks }}</div>
+    <div class="text-muted" style="font-size:12px;margin-top:6px;">{{ metrics.in_progress_tasks }} {% trans "In Progress" %} · {{ metrics.open_tasks }} {% trans "Open" %}</div>
+  </a>
+</div>
+
+<div class="charts-grid">
+  <div class="card">
+    <div class="card-header">
+      <strong>{% trans "Pipeline by Stage" %}</strong>
+      <a href="{% url 'sales:pipeline' %}" class="btn btn-secondary btn-sm">{% trans "View all" %}</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-box">
+        <canvas id="chart-pipeline" data-href="{% url 'sales:pipeline' %}"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <strong>{% trans "Leads by Status" %}</strong>
+      <a href="{% url 'leads:list' %}" class="btn btn-secondary btn-sm">{% trans "View all" %}</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-box">
+        <canvas id="chart-leads" data-href="{% url 'leads:list' %}"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <strong>{% trans "Tasks Overview" %}</strong>
+      <a href="{% url 'tasks:list' %}" class="btn btn-secondary btn-sm">{% trans "View all" %}</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-box">
+        <canvas id="chart-tasks" data-href="{% url 'tasks:list' %}"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <strong>{% trans "Activities by Type" %}</strong>
+      <a href="{% url 'activities:list' %}" class="btn btn-secondary btn-sm">{% trans "View all" %}</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-box">
+        <canvas id="chart-activities" data-href="{% url 'activities:list' %}"></canvas>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -50,6 +101,7 @@
           <tr>
             <th>{% trans "Type" %}</th>
             <th>{% trans "Subject" %}</th>
+            <th>{% trans "Related" %}</th>
             <th>{% trans "Actor" %}</th>
             <th class="text-end">{% trans "Date" %}</th>
           </tr>
@@ -58,7 +110,15 @@
           {% for activity in metrics.recent_activities %}
             <tr>
               <td>{{ activity.get_activity_type_display }}</td>
-              <td>{{ activity.subject }}</td>
+              <td><a href="{% url 'activities:detail' activity.id %}" class="entity-link">{{ activity.subject }}</a></td>
+              <td>
+                <div class="relation-tags">
+                  {% if activity.person %}<a href="{% url 'customers:person_detail' activity.person.id %}" class="relation-link">{{ activity.person.full_name }}</a>{% endif %}
+                  {% if activity.company %}<a href="{% url 'customers:company_detail' activity.company.id %}" class="relation-link">{{ activity.company.name }}</a>{% endif %}
+                  {% if activity.task %}<a href="{% url 'tasks:detail' activity.task.id %}" class="relation-link">{{ activity.task.title }}</a>{% endif %}
+                  {% if not activity.person and not activity.company and not activity.task %}<span class="text-muted">—</span>{% endif %}
+                </div>
+              </td>
               <td>{{ activity.actor|default:"—" }}</td>
               <td class="text-end tabular-nums">{{ activity.occurred_at|date:"Y-m-d H:i" }}</td>
             </tr>
@@ -70,4 +130,10 @@
     <div class="card-body text-muted" style="font-size:13px;">{% trans "No activities recorded yet." %}</div>
   {% endif %}
 </div>
+
+{{ metrics.chart_data|json_script:"zeno-chart-data" }}
+{% endblock %}
+{% block extra_js %}
+  <script src="{% static 'js/vendor/chart.umd.min.js' %}?v=5"></script>
+  <script src="{% static 'js/dashboard-charts.js' %}?v=5"></script>
 {% endblock %}

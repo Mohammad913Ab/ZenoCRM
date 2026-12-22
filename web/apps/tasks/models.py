@@ -1,22 +1,24 @@
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TenantScopedModel
+from apps.organizations.models import OrganizationMembership
 
 
 class Task(TenantScopedModel):
     """Actionable follow-up task with priority, due date, and Celery reminder support."""
 
     class Priority(models.TextChoices):
-        LOW = "low", "Low"
-        MEDIUM = "medium", "Medium"
-        HIGH = "high", "High"
+        LOW = "low", _("Low")
+        MEDIUM = "medium", _("Medium")
+        HIGH = "high", _("High")
 
     class Status(models.TextChoices):
-        OPEN = "open", "Open"
-        IN_PROGRESS = "in_progress", "In Progress"
-        COMPLETED = "completed", "Completed"
+        OPEN = "open", _("Open")
+        IN_PROGRESS = "in_progress", _("In Progress")
+        COMPLETED = "completed", _("Completed")
 
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
@@ -36,6 +38,12 @@ class Task(TenantScopedModel):
         null=True,
         blank=True,
         related_name="assigned_tasks",
+    )
+    assigned_role = models.CharField(
+        max_length=20,
+        choices=OrganizationMembership.Role.choices,
+        blank=True,
+        db_index=True,
     )
     person = models.ForeignKey(
         "customers.Person",

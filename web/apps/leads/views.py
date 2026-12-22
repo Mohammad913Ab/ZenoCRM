@@ -1,15 +1,30 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.http import Http404
 from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from apps.activities.models import Activity
+from apps.activities.selectors import list_activities
 from apps.core.exceptions import InvalidLeadConversionError, TenantAccessDeniedError
 from apps.core.permissions import has_min_role, require_organization_role
 
 from .models import Lead
-from .selectors import list_leads
+from .selectors import get_lead_or_none, list_leads
 from .services import convert_lead_to_customer, create_lead, update_lead_status
+
+
+def _safe_next(request, fallback: str):
+    next_url = request.POST.get("next", "")
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return redirect(next_url)
+    return redirect(fallback)
 
 
 @login_required
@@ -38,6 +53,32 @@ def lead_list_view(request):
             "source_choices": Lead.Source.choices,
             "status_filter": status_filter,
             "search": search,
+            "can_convert": has_min_role(membership, "manager"),
+        },
+    )
+
+
+@login_required
+@require_organization_role("member")
+def lead_detail_view(request, lead_id):
+    lead = get_lead_or_none(organization=request.organization, lead_id=lead_id)
+    if lead is None:
+        raise Http404(_("Lead not found."))
+    editable_status_choices = [
+        (value, label)
+        for value, label in Lead.Status.choices
+        if value != Lead.Status.CONVERTED
+    ]
+    membership = getattr(request, "organization_membership", None)
+    activities = list_activities(organization=request.organization, lead_id=str(lead.id))
+    return render(
+        request,
+        "pages/lead_detail.html",
+        {
+            "lead": lead,
+            "editable_status_choices": editable_status_choices,
+            "activity_type_choices": Activity.Type.choices,
+            "activities": activities,
             "can_convert": has_min_role(membership, "manager"),
         },
     )
@@ -87,7 +128,7 @@ def lead_status_view(request, lead_id):
         )
     except (InvalidLeadConversionError, TenantAccessDeniedError) as exc:
         messages.error(request, str(exc))
-    return redirect("leads:list")
+    return _safe_next(request, "leads:list")
 
 
 @login_required
@@ -109,4 +150,4 @@ def lead_convert_view(request, lead_id):
         )
     except (InvalidLeadConversionError, TenantAccessDeniedError) as exc:
         messages.error(request, str(exc))
-    return redirect("leads:list")
+    return _safe_next(request, "leads:list")

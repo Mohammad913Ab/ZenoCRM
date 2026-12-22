@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TenantScopedModel
 
@@ -9,11 +10,11 @@ class Activity(TenantScopedModel):
     """Historical log of calls, meetings, emails, notes, and interactions."""
 
     class Type(models.TextChoices):
-        CALL = "call", "Call"
-        MEETING = "meeting", "Meeting"
-        EMAIL = "email", "Email"
-        NOTE = "note", "Note"
-        INTERACTION = "interaction", "Interaction"
+        CALL = "call", _("Call")
+        MEETING = "meeting", _("Meeting")
+        EMAIL = "email", _("Email")
+        NOTE = "note", _("Note")
+        INTERACTION = "interaction", _("Interaction")
 
     activity_type = models.CharField(max_length=20, choices=Type.choices, default=Type.NOTE)
     subject = models.CharField(max_length=200)
@@ -49,6 +50,13 @@ class Activity(TenantScopedModel):
     )
     deal = models.ForeignKey(
         "sales.Deal",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="activities",
+    )
+    task = models.ForeignKey(
+        "tasks.Task",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,

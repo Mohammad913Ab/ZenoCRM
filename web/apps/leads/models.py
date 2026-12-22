@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.fields import NormalizedEmailField, phone_validator
 from apps.core.models import TenantScopedModel
@@ -9,18 +10,18 @@ class Lead(TenantScopedModel):
     """Pre-customer prospect tracked independently from sales deals."""
 
     class Status(models.TextChoices):
-        NEW = "new", "New"
-        CONTACTED = "contacted", "Contacted"
-        QUALIFIED = "qualified", "Qualified"
-        DISQUALIFIED = "disqualified", "Disqualified"
-        CONVERTED = "converted", "Converted"
+        NEW = "new", _("New")
+        CONTACTED = "contacted", _("Contacted")
+        QUALIFIED = "qualified", _("Qualified")
+        DISQUALIFIED = "disqualified", _("Disqualified")
+        CONVERTED = "converted", _("Converted")
 
     class Source(models.TextChoices):
-        MANUAL = "manual", "Manual"
-        WEBSITE = "website", "Website"
-        API = "api", "API"
-        REFERRAL = "referral", "Referral"
-        OTHER = "other", "Other"
+        MANUAL = "manual", _("Manual")
+        WEBSITE = "website", _("Website")
+        API = "api", _("API")
+        REFERRAL = "referral", _("Referral")
+        OTHER = "other", _("Other")
 
     title = models.CharField(max_length=200)
     first_name = models.CharField(max_length=100, blank=True)

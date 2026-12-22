@@ -1,5 +1,6 @@
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.core.exceptions import (
     InvalidLeadConversionError,
@@ -30,6 +31,8 @@ def create_lead(
     notes: str = "",
     assigned_to=None,
 ) -> Lead:
+    if source not in Lead.Source.values:
+        source = Lead.Source.MANUAL
     return Lead.objects.create(
         organization=organization,
         title=title.strip(),
@@ -56,7 +59,7 @@ def update_lead_status(*, organization, lead_id, status: str) -> Lead:
         Lead.Status.DISQUALIFIED,
     }
     if status not in allowed_statuses:
-        raise InvalidLeadConversionError("Invalid lead status selected.")
+        raise InvalidLeadConversionError(_("Invalid lead status selected."))
 
     lead = (
         Lead.objects.select_for_update()
@@ -65,9 +68,9 @@ def update_lead_status(*, organization, lead_id, status: str) -> Lead:
         .first()
     )
     if lead is None:
-        raise TenantAccessDeniedError("Lead not found in the active organization.")
+        raise TenantAccessDeniedError(_("Lead not found in the active organization."))
     if lead.status == Lead.Status.CONVERTED:
-        raise InvalidLeadConversionError("Converted leads cannot change status.")
+        raise InvalidLeadConversionError(_("Converted leads cannot change status."))
 
     lead.status = status
     lead.save(update_fields=["status", "updated_at"])
@@ -94,14 +97,14 @@ def convert_lead_to_customer(
         .first()
     )
     if lead is None:
-        raise TenantAccessDeniedError("Lead not found in the active organization.")
+        raise TenantAccessDeniedError(_("Lead not found in the active organization."))
 
     if lead.status == Lead.Status.CONVERTED:
-        raise InvalidLeadConversionError("Lead has already been converted.")
+        raise InvalidLeadConversionError(_("Lead has already been converted."))
 
     if lead.status != Lead.Status.QUALIFIED:
         raise InvalidLeadConversionError(
-            "Only qualified leads can be converted to customers."
+            _("Only qualified leads can be converted to customers.")
         )
 
     company: Company | None = None
@@ -111,7 +114,7 @@ def convert_lead_to_customer(
         ).first()
         if company is None:
             raise TenantAccessDeniedError(
-                "Selected company does not belong to the active organization."
+                _("Selected company does not belong to the active organization.")
             )
     elif lead.company_id:
         company = lead.company
@@ -136,7 +139,7 @@ def convert_lead_to_customer(
         ).first()
         if person is None:
             raise TenantAccessDeniedError(
-                "Selected person does not belong to the active organization."
+                _("Selected person does not belong to the active organization.")
             )
     elif lead.person_id:
         person = lead.person
@@ -159,7 +162,7 @@ def convert_lead_to_customer(
 
     if person is None and company is None:
         raise InvalidLeadConversionError(
-            "Lead must include person or company details before conversion."
+            _("Lead must include person or company details before conversion.")
         )
 
     if person is not None and company is not None:

@@ -1,4 +1,5 @@
 from django.db import transaction
+from django.utils.translation import gettext as _
 
 from apps.core.exceptions import TenantAccessDeniedError
 
@@ -51,7 +52,7 @@ def create_person(
     is_primary: bool = False,
 ) -> Person:
     if company is not None and company.organization_id != organization.id:
-        raise TenantAccessDeniedError("Company does not belong to the active organization.")
+        raise TenantAccessDeniedError(_("Company does not belong to the active organization."))
 
     person = Person.objects.create(
         organization=organization,
@@ -89,10 +90,10 @@ def link_person_to_company(
         or company.organization_id != organization.id
     ):
         raise TenantAccessDeniedError(
-            "Both person and company must belong to the active organization."
+            _("Both person and company must belong to the active organization.")
         )
 
-    relation, _ = PersonCompanyRelation.objects.update_or_create(
+    relation, _created = PersonCompanyRelation.objects.update_or_create(
         organization=organization,
         person=person,
         company=company,

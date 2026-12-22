@@ -4,9 +4,9 @@
 {% block content %}
 <div class="page-header">
   <h1 class="page-title">{% trans "Leads" %}</h1>
-  <form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-    <input name="q" value="{{ search }}" class="input" style="width:200px;min-height:36px;" placeholder="{% trans 'Search leads' %}" />
-    <select name="status" class="select select-compact" onchange="this.form.submit()">
+  <form method="get" class="filter-bar">
+    <input name="q" value="{{ search }}" class="input" placeholder="{% trans 'Search leads' %}" />
+    <select name="status" class="select" onchange="this.form.submit()">
       <option value="">{% trans "All statuses" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
@@ -55,6 +55,10 @@
         {% endfor %}
       </select>
     </div>
+    <div style="grid-column: 1 / -1;">
+      <label class="field-label">{% trans "Notes" %}</label>
+      <textarea name="notes" rows="2" class="textarea"></textarea>
+    </div>
     <div class="form-actions">
       <button type="submit" class="btn btn-primary">{% trans "Save Lead" %}</button>
     </div>
@@ -77,7 +81,7 @@
       <tbody>
         {% for lead in leads %}
           <tr>
-            <td style="font-weight:600;">{{ lead.title }}</td>
+            <td><a href="{% url 'leads:detail' lead.id %}" class="entity-link">{{ lead.title }}</a></td>
             <td>{{ lead.first_name }} {{ lead.last_name }}</td>
             <td>{{ lead.company_name|default:"—" }}</td>
             <td>{{ lead.get_source_display }}</td>
@@ -92,7 +96,7 @@
                   </select>
                 </form>
               {% else %}
-                <span class="status-text status-active">{{ lead.get_status_display }}</span>
+                <span class="status-badge status-badge-done">{{ lead.get_status_display }}</span>
               {% endif %}
             </td>
             <td class="text-end">
@@ -102,7 +106,7 @@
                   <button type="submit" class="btn btn-primary btn-sm">{% trans "Convert" %}</button>
                 </form>
               {% else %}
-                <span class="text-muted">—</span>
+                <a href="{% url 'leads:detail' lead.id %}" class="btn btn-secondary btn-sm">{% trans "Details" %}</a>
               {% endif %}
             </td>
           </tr>

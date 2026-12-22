@@ -4,13 +4,39 @@
 {% block content %}
 <div class="page-header">
   <h1 class="page-title">{% trans "Activities Timeline" %}</h1>
-  <form method="get" style="display:flex;gap:8px;">
-    <select name="type" class="select select-compact" onchange="this.form.submit()">
+</div>
+
+<div class="card card-body">
+  <form method="get" class="filter-bar">
+    <input name="q" value="{{ search }}" class="input" placeholder="{% trans 'Search activities' %}" />
+    <select name="type" class="select">
       <option value="">{% trans "All types" %}</option>
       {% for value, label in type_choices %}
         <option value="{{ value }}" {% if activity_type == value %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
+    <select name="person" class="select">
+      <option value="">{% trans "All people" %}</option>
+      {% for person in people %}
+        <option value="{{ person.id }}" {% if person_filter == person.id|stringformat:"s" %}selected{% endif %}>{{ person.full_name }}</option>
+      {% endfor %}
+    </select>
+    <select name="company" class="select">
+      <option value="">{% trans "All companies" %}</option>
+      {% for company in companies %}
+        <option value="{{ company.id }}" {% if company_filter == company.id|stringformat:"s" %}selected{% endif %}>{{ company.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="task" class="select">
+      <option value="">{% trans "All tasks" %}</option>
+      {% for task in tasks %}
+        <option value="{{ task.id }}" {% if task_filter == task.id|stringformat:"s" %}selected{% endif %}>{{ task.title }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">{% trans "Filter" %}</button>
+    {% if activity_type or person_filter or company_filter or lead_filter or deal_filter or task_filter or search %}
+      <a href="{% url 'activities:list' %}" class="btn btn-secondary btn-sm">{% trans "Clear filters" %}</a>
+    {% endif %}
   </form>
 </div>
 
@@ -33,6 +59,51 @@
       <label class="field-label">{% trans "Subject" %} *</label>
       <input name="subject" required class="input" />
     </div>
+    <div>
+      <label class="field-label">{% trans "Person (optional)" %}</label>
+      <select name="person_id" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for person in people %}
+          <option value="{{ person.id }}" {% if person_filter == person.id|stringformat:"s" %}selected{% endif %}>{{ person.full_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Company (optional)" %}</label>
+      <select name="company_id" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for company in companies %}
+          <option value="{{ company.id }}" {% if company_filter == company.id|stringformat:"s" %}selected{% endif %}>{{ company.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Task (optional)" %}</label>
+      <select name="task_id" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for task in tasks %}
+          <option value="{{ task.id }}" {% if task_filter == task.id|stringformat:"s" %}selected{% endif %}>{{ task.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Lead (optional)" %}</label>
+      <select name="lead_id" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for lead in leads %}
+          <option value="{{ lead.id }}" {% if lead_filter == lead.id|stringformat:"s" %}selected{% endif %}>{{ lead.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Deal (optional)" %}</label>
+      <select name="deal_id" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for deal in deals %}
+          <option value="{{ deal.id }}" {% if deal_filter == deal.id|stringformat:"s" %}selected{% endif %}>{{ deal.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
     <div style="grid-column: 1 / -1;">
       <label class="field-label">{% trans "Notes" %}</label>
       <textarea name="description" rows="2" class="textarea"></textarea>
@@ -50,6 +121,7 @@
         <tr>
           <th>{% trans "Type" %}</th>
           <th>{% trans "Subject" %}</th>
+          <th>{% trans "Related" %}</th>
           <th>{% trans "Actor" %}</th>
           <th class="text-end">{% trans "When" %}</th>
         </tr>
@@ -58,12 +130,22 @@
         {% for activity in activities %}
           <tr>
             <td>{{ activity.get_activity_type_display }}</td>
-            <td>{{ activity.subject }}</td>
+            <td><a href="{% url 'activities:detail' activity.id %}" class="entity-link">{{ activity.subject }}</a></td>
+            <td>
+              <div class="relation-tags">
+                {% if activity.person %}<a href="{% url 'customers:person_detail' activity.person.id %}" class="relation-link">{{ activity.person.full_name }}</a>{% endif %}
+                {% if activity.company %}<a href="{% url 'customers:company_detail' activity.company.id %}" class="relation-link">{{ activity.company.name }}</a>{% endif %}
+                {% if activity.task %}<a href="{% url 'tasks:detail' activity.task.id %}" class="relation-link">{{ activity.task.title }}</a>{% endif %}
+                {% if activity.lead %}<a href="{% url 'leads:detail' activity.lead.id %}" class="relation-link">{{ activity.lead.title }}</a>{% endif %}
+                {% if activity.deal %}<a href="{% url 'sales:deal_detail' activity.deal.id %}" class="relation-link">{{ activity.deal.title }}</a>{% endif %}
+                {% if not activity.person and not activity.company and not activity.task and not activity.lead and not activity.deal %}<span class="text-muted">—</span>{% endif %}
+              </div>
+            </td>
             <td>{{ activity.actor|default:"—" }}</td>
             <td class="text-end tabular-nums">{{ activity.occurred_at|date:"Y-m-d H:i" }}</td>
           </tr>
         {% empty %}
-          <tr><td colspan="4" class="text-muted">{% trans "No activities recorded yet." %}</td></tr>
+          <tr><td colspan="5" class="text-muted">{% trans "No activities recorded yet." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

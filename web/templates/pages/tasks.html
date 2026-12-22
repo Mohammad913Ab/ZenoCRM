@@ -4,13 +4,48 @@
 {% block content %}
 <div class="page-header">
   <h1 class="page-title">{% trans "Tasks" %}</h1>
-  <form method="get" style="display:flex;gap:8px;">
-    <select name="status" class="select select-compact" onchange="this.form.submit()">
+</div>
+
+<div class="card card-body">
+  <form method="get" class="filter-bar">
+    <input name="q" value="{{ search }}" class="input" placeholder="{% trans 'Search tasks' %}" />
+    <select name="status" class="select">
       <option value="">{% trans "All statuses" %}</option>
+      <option value="overdue" {% if status_filter == "overdue" %}selected{% endif %}>{% trans "Overdue" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
+    <select name="priority" class="select">
+      <option value="">{% trans "All priorities" %}</option>
+      {% for value, label in priority_choices %}
+        <option value="{{ value }}" {% if priority_filter == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="assigned_to" class="select">
+      <option value="">{% trans "All assignees" %}</option>
+      <option value="me" {% if assigned_to_filter == "me" %}selected{% endif %}>{% trans "Assigned to me" %}</option>
+      <option value="unassigned" {% if assigned_to_filter == "unassigned" %}selected{% endif %}>{% trans "Unassigned" %}</option>
+      {% for member in members %}
+        <option value="{{ member.user.id }}" {% if assigned_to_filter == member.user.id|stringformat:"s" %}selected{% endif %}>{{ member.user.full_name|default:member.user.email }}</option>
+      {% endfor %}
+    </select>
+    <select name="assigned_role" class="select">
+      <option value="">{% trans "All groups" %}</option>
+      {% for value, label in role_choices %}
+        <option value="{{ value }}" {% if assigned_role_filter == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="sort" class="select">
+      <option value="">{% trans "Default sort" %}</option>
+      <option value="due_date" {% if sort == "due_date" %}selected{% endif %}>{% trans "Due Date" %}</option>
+      <option value="priority" {% if sort == "priority" %}selected{% endif %}>{% trans "Priority" %}</option>
+      <option value="newest" {% if sort == "newest" %}selected{% endif %}>{% trans "Newest" %}</option>
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">{% trans "Filter" %}</button>
+    {% if status_filter or priority_filter or assigned_to_filter or assigned_role_filter or person_filter or deal_filter or search or sort %}
+      <a href="{% url 'tasks:list' %}" class="btn btn-secondary btn-sm">{% trans "Clear filters" %}</a>
+    {% endif %}
   </form>
 </div>
 
@@ -34,8 +69,52 @@
       </select>
     </div>
     <div>
+      <label class="field-label">{% trans "Status" %}</label>
+      <select name="status" class="select">
+        {% for value, label in status_choices %}
+          <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
       <label class="field-label">{% trans "Due Date" %}</label>
       <input name="due_date" type="date" class="input" />
+    </div>
+    <div>
+      <label class="field-label">{% trans "Assign to person" %}</label>
+      <select name="assigned_to" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for member in members %}
+          <option value="{{ member.user.id }}">{{ member.user.full_name|default:member.user.email }} ({{ member.get_role_display }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Assign to group" %}</label>
+      <select name="assigned_role" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for value, label in role_choices %}
+          <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Customer (optional)" %}</label>
+      <select name="person_id" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for person in people %}
+          <option value="{{ person.id }}">{{ person.full_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">{% trans "Deal (optional)" %}</label>
+      <select name="deal_id" class="select">
+        <option value="">{% trans "None" %}</option>
+        {% for deal in deals %}
+          <option value="{{ deal.id }}">{{ deal.title }}</option>
+        {% endfor %}
+      </select>
     </div>
     <div style="grid-column: 1 / -1;">
       <label class="field-label">{% trans "Notes" %}</label>
@@ -53,28 +132,56 @@
       <thead>
         <tr>
           <th>{% trans "Task" %}</th>
+          <th>{% trans "Assignee" %}</th>
           <th>{% trans "Priority" %}</th>
           <th>{% trans "Due Date" %}</th>
           <th>{% trans "Status" %}</th>
-          <th class="text-end">{% trans "Action" %}</th>
+          <th class="text-end">{% trans "Activities" %}</th>
         </tr>
       </thead>
       <tbody>
         {% for task in tasks %}
           <tr>
-            <td style="font-weight:600;">{{ task.title }}</td>
+            <td>
+              <a href="{% url 'tasks:detail' task.id %}" class="entity-link">{{ task.title }}</a>
+              {% if task.person or task.deal %}
+                <div class="relation-tags" style="margin-top:4px;">
+                  {% if task.person %}<a href="{% url 'customers:person_detail' task.person.id %}" class="relation-link">{{ task.person.full_name }}</a>{% endif %}
+                  {% if task.deal %}<a href="{% url 'sales:deal_detail' task.deal.id %}" class="relation-link">{{ task.deal.title }}</a>{% endif %}
+                </div>
+              {% endif %}
+            </td>
+            <td>
+              {% if task.assigned_to %}
+                <div>{{ task.assigned_to.full_name|default:task.assigned_to.email }}</div>
+              {% endif %}
+              {% if task.assigned_role %}
+                <div class="text-muted" style="font-size:12px;">{{ task.get_assigned_role_display }}</div>
+              {% endif %}
+              {% if not task.assigned_to and not task.assigned_role %}<span class="text-muted">—</span>{% endif %}
+            </td>
             <td>{{ task.get_priority_display }}</td>
-            <td class="tabular-nums">{{ task.due_date|default:"—" }}{% if task.is_overdue %} ({% trans "Overdue" %}){% endif %}</td>
-            <td>{{ task.get_status_display }}</td>
-            <td class="text-end">
-              <form method="post" action="{% url 'tasks:toggle' task.id %}" style="display:inline;">
+            <td class="tabular-nums">
+              {{ task.due_date|default:"—" }}
+              {% if task.is_overdue %}<span class="status-badge status-badge-overdue">{% trans "Overdue" %}</span>{% endif %}
+            </td>
+            <td>
+              <form method="post" action="{% url 'tasks:status' task.id %}" style="display:inline;">
                 {% csrf_token %}
-                <button type="submit" class="btn btn-secondary btn-sm">{% if task.status == "completed" %}{% trans "Reopen" %}{% else %}{% trans "Complete" %}{% endif %}</button>
+                <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+                <select name="status" class="select select-compact" onchange="this.form.submit()" aria-label="{% trans 'Status' %}">
+                  {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if task.status == value %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
               </form>
+            </td>
+            <td class="text-end">
+              <a href="{% url 'activities:list' %}?task={{ task.id }}" class="btn btn-secondary btn-sm tabular-nums">{{ task.activity_count }}</a>
             </td>
           </tr>
         {% empty %}
-          <tr><td colspan="5" class="text-muted">{% trans "No tasks found." %}</td></tr>
+          <tr><td colspan="6" class="text-muted">{% trans "No tasks found." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

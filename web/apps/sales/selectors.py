@@ -12,6 +12,15 @@ def list_deals(*, organization, stage: str = "") -> QuerySet[Deal]:
     return qs
 
 
+def get_deal_or_none(*, organization, deal_id) -> Deal | None:
+    return (
+        Deal.objects.for_organization(organization)
+        .select_related("person", "company", "owner", "closed_by")
+        .filter(pk=deal_id)
+        .first()
+    )
+
+
 def pipeline_summary(*, organization) -> list[dict]:
     deals = list(list_deals(organization=organization))
     columns = []
@@ -21,7 +30,7 @@ def pipeline_summary(*, organization) -> list[dict]:
         columns.append(
             {
                 "stage": stage_value,
-                "label": stage_label,
+                "label": str(stage_label),
                 "deals": stage_deals,
                 "total": total,
             }

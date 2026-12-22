@@ -3,6 +3,7 @@ import uuid
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class UserManager(BaseUserManager):
@@ -42,7 +43,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     date_joined = models.DateTimeField(default=timezone.now)
     theme_preference = models.CharField(
         max_length=10,
-        choices=[("system", "System"), ("light", "Light"), ("dark", "Dark")],
+        choices=[("system", _("System")), ("light", _("Light")), ("dark", _("Dark"))],
         default="system",
     )
 

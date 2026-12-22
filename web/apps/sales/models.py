@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TenantScopedModel
 
@@ -8,11 +9,11 @@ class Deal(TenantScopedModel):
     """Sales opportunity tracked in a dedicated pipeline separate from Leads."""
 
     class Stage(models.TextChoices):
-        QUALIFICATION = "qualification", "Qualification"
-        PROPOSAL = "proposal", "Proposal"
-        NEGOTIATION = "negotiation", "Negotiation"
-        WON = "won", "Won"
-        LOST = "lost", "Lost"
+        QUALIFICATION = "qualification", _("Qualification")
+        PROPOSAL = "proposal", _("Proposal")
+        NEGOTIATION = "negotiation", _("Negotiation")
+        WON = "won", _("Won")
+        LOST = "lost", _("Lost")
 
     OPEN_STAGES = (Stage.QUALIFICATION, Stage.PROPOSAL, Stage.NEGOTIATION)
     CLOSED_STAGES = (Stage.WON, Stage.LOST)

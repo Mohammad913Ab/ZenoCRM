@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.core.exceptions import (
     InvalidDealTransitionError,
@@ -26,11 +27,13 @@ def create_deal(
     notes: str = "",
 ) -> Deal:
     if person is not None and person.organization_id != organization.id:
-        raise TenantAccessDeniedError("Person does not belong to the active organization.")
+        raise TenantAccessDeniedError(_("Person does not belong to the active organization."))
     if company is not None and company.organization_id != organization.id:
-        raise TenantAccessDeniedError("Company does not belong to the active organization.")
+        raise TenantAccessDeniedError(_("Company does not belong to the active organization."))
     if amount < 0:
-        raise InvalidDealTransitionError("Deal amount cannot be negative.")
+        raise InvalidDealTransitionError(_("Deal amount cannot be negative."))
+    if stage not in Deal.Stage.values:
+        stage = Deal.Stage.QUALIFICATION
 
     return Deal.objects.create(
         organization=organization,
@@ -55,14 +58,18 @@ def change_deal_stage(
     lost_reason: str = "",
 ) -> Deal:
     if new_stage not in Deal.Stage.values:
-        raise InvalidDealTransitionError(f"Unsupported deal stage: {new_stage}")
+        raise InvalidDealTransitionError(
+            _("Unsupported deal stage: %(stage)s") % {"stage": new_stage}
+        )
 
     deal = Deal.objects.select_for_update().for_organization(organization).filter(pk=deal_id).first()
     if deal is None:
-        raise TenantAccessDeniedError("Deal not found in the active organization.")
+        raise TenantAccessDeniedError(_("Deal not found in the active organization."))
 
     if new_stage == Deal.Stage.LOST and not lost_reason.strip():
-        raise InvalidDealTransitionError("A lost reason is required when marking a deal as Lost.")
+        raise InvalidDealTransitionError(
+            _("A lost reason is required when marking a deal as Lost.")
+        )
 
     deal.stage = new_stage
     if new_stage in Deal.CLOSED_STAGES:

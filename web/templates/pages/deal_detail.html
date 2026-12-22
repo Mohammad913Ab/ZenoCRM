@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ deal.title }} — ZenoCRM{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <a href="{% url 'sales:pipeline' %}" class="back-link">← {% trans "Sales Pipeline" %}</a>
+    <h1 class="page-title" style="margin-top:6px;">{{ deal.title }}</h1>
+    <p class="page-subtitle tabular-nums">${{ deal.amount|floatformat:0 }} · {{ deal.get_stage_display }}</p>
+  </div>
+  <form method="post" action="{% url 'sales:deal_stage' deal.id %}" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+    <select name="stage" class="select select-compact" aria-label="{% trans 'Stage' %}">
+      {% for value, label in stage_choices %}
+        <option value="{{ value }}" {% if deal.stage == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <input name="lost_reason" value="{{ deal.lost_reason }}" class="input" style="width:180px;min-height:36px;" placeholder="{% trans 'Lost reason required' %}" />
+    <button type="submit" class="btn btn-primary btn-sm">{% trans "Update stage" %}</button>
+  </form>
+</div>
+
+<div class="detail-grid">
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <div class="card card-body">
+      <h2 style="margin:0 0 16px;font-size:15px;">{% trans "Deal Details" %}</h2>
+      <div class="meta-grid">
+        <div>
+          <div class="meta-item-label">{% trans "Amount" %}</div>
+          <div class="meta-item-value tabular-nums">${{ deal.amount|floatformat:2 }}</div>
+        </div>
+        <div>
+          <div class="meta-item-label">{% trans "Stage" %}</div>
+          <div class="meta-item-value">{{ deal.get_stage_display }}</div>
+        </div>
+        <div>
+          <div class="meta-item-label">{% trans "Expected close date" %}</div>
+          <div class="meta-item-value tabular-nums">{{ deal.expected_close_date|default:"—" }}</div>
+        </div>
+        <div>
+          <div class="meta-item-label">{% trans "Owner" %}</div>
+          <div class="meta-item-value">{{ deal.owner|default:"—" }}</div>
+        </div>
+        <div>
+          <div class="meta-item-label">{% trans "Company" %}</div>
+          <div class="meta-item-value">
+            {% if deal.company %}<a href="{% url 'customers:company_detail' deal.company.id %}" class="entity-link">{{ deal.company.name }}</a>{% else %}—{% endif %}
+          </div>
+        </div>
+        <div>
+          <div class="meta-item-label">{% trans "Contact" %}</div>
+          <div class="meta-item-value">
+            {% if deal.person %}<a href="{% url 'customers:person_detail' deal.person.id %}" class="entity-link">{{ deal.person.full_name }}</a>{% else %}—{% endif %}
+          </div>
+        </div>
+      </div>
+      {% if deal.lost_reason %}
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--color-border);">
+          <div class="meta-item-label">{% trans "Lost reason" %}</div>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--color-danger);">{{ deal.lost_reason }}</p>
+        </div>
+      {% endif %}
+      {% if deal.notes %}
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--color-border);">
+          <div class="meta-item-label">{% trans "Notes" %}</div>
+          <p style="margin:6px 0 0;font-size:13px;line-height:1.6;white-space:pre-wrap;">{{ deal.notes }}</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <strong>{% trans "Tasks" %} ({{ tasks|length }})</strong>
+        <a href="{% url 'tasks:list' %}?deal={{ deal.id }}" class="btn btn-secondary btn-sm">{% trans "View all" %}</a>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <tbody>
+            {% for task in tasks %}
+              <tr>
+                <td><a href="{% url 'tasks:detail' task.id %}" class="entity-link">{{ task.title }}</a></td>
+                <td class="text-end">{{ task.get_status_display }}</td>
+              </tr>
+            {% empty %}
+              <tr><td class="text-muted">{% trans "No tasks found." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <div class="card">
+      <div class="card-header"><strong>{% trans "Log Activity" %}</strong></div>
+      <form method="post" action="{% url 'activities:create' %}" class="card-body form-grid">
+        {% csrf_token %}
+        <input type="hidden" name="deal_id" value="{{ deal.id }}" />
+        <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+        <div>
+          <label class="field-label">{% trans "Type" %}</label>
+          <select name="activity_type" class="select">
+            {% for value, label in activity_type_choices %}
+              <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="field-label">{% trans "Subject" %} *</label>
+          <input name="subject" required class="input" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label class="field-label">{% trans "Notes" %}</label>
+          <textarea name="description" rows="2" class="textarea"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">{% trans "Save Activity" %}</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <strong>{% trans "Activities" %} ({{ activities|length }})</strong>
+        <a href="{% url 'activities:list' %}?deal={{ deal.id }}" class="btn btn-secondary btn-sm">{% trans "View all" %}</a>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <tbody>
+            {% for activity in activities %}
+              <tr>
+                <td>{{ activity.get_activity_type_display }}</td>
+                <td><a href="{% url 'activities:detail' activity.id %}" class="entity-link">{{ activity.subject }}</a></td>
+                <td class="text-end tabular-nums">{{ activity.occurred_at|date:"Y-m-d" }}</td>
+              </tr>
+            {% empty %}
+              <tr><td class="text-muted">{% trans "No activities recorded yet." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
