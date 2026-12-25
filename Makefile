@@ -1,4 +1,4 @@
-.PHONY: help build up down logs migrate makemigrations collectstatic test shell createsuperuser css-build
+.PHONY: help build up down logs migrate makemigrations collectstatic test shell createsuperuser seed css-build
 
 help:
 	@echo "Available targets:"
@@ -12,6 +12,7 @@ help:
 	@echo "  test            Run pytest suite inside web container"
 	@echo "  shell           Open Django shell"
 	@echo "  createsuperuser Create a platform superuser"
+	@echo "  seed            Seed demo organizations, users, and CRM records"
 	@echo "  css-build       Build Tailwind CSS stylesheet using standalone CLI"
 
 build:
@@ -46,6 +47,9 @@ shell:
 
 createsuperuser:
 	docker compose exec web python manage.py createsuperuser
+
+seed:
+	docker compose exec web python manage.py seed_demo
 
 css-build:
 	tailwindcss -i web/static/src/input.css -o web/static/css/app.css --minify

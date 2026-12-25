@@ -171,7 +171,7 @@ html, body {
   font-family: "DM Sans", "dana-3", "dana-p", "Vazirmatn", system-ui, -apple-system, sans-serif;
   background: var(--color-canvas);
   color: var(--color-text);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 html[lang="fa"], html[lang="fa"] body {
@@ -218,7 +218,11 @@ html[lang="fa"] .topbar select {
   flex-shrink: 0;
   position: sticky;
   top: 0;
+  align-self: flex-start;
   height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  z-index: 25;
   border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
 }
 
