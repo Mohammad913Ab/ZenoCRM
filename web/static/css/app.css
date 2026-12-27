@@ -97,13 +97,13 @@
  * Dana (Optional Local Font):
  * Drop licensed dana-3-*.woff2 / dana-p-*.woff2 files into web/static/fonts/
  * and uncomment the blocks below to use them offline.
- *
- * @font-face { font-family: "dana-3"; font-weight: 400; font-display: swap; src: url("../fonts/dana-3-regular.woff2") format("woff2"); }
- * @font-face { font-family: "dana-3"; font-weight: 600; font-display: swap; src: url("../fonts/dana-3-medium.woff2") format("woff2"); }
- * @font-face { font-family: "dana-3"; font-weight: 700; font-display: swap; src: url("../fonts/dana-3-bold.woff2") format("woff2"); }
- * @font-face { font-family: "dana-p"; font-weight: 400; font-display: swap; src: url("../fonts/dana-p-regular.woff2") format("woff2"); }
- * @font-face { font-family: "dana-p"; font-weight: 700; font-display: swap; src: url("../fonts/dana-p-bold.woff2") format("woff2"); }
- */
+*/
+
+ @font-face { font-family: "dana-3"; font-weight: 400; font-display: swap; src: url("../fonts/dana-3-regular.woff2") format("woff2"); }
+ @font-face { font-family: "dana-3"; font-weight: 600; font-display: swap; src: url("../fonts/dana-3-medium.woff2") format("woff2"); }
+ @font-face { font-family: "dana-3"; font-weight: 700; font-display: swap; src: url("../fonts/dana-3-bold.woff2") format("woff2"); }
+ @font-face { font-family: "dana-p"; font-weight: 400; font-display: swap; src: url("../fonts/dana-p-regular.woff2") format("woff2"); }
+ @font-face { font-family: "dana-p"; font-weight: 700; font-display: swap; src: url("../fonts/dana-p-bold.woff2") format("woff2"); }
 
 :root {
   --color-primary: #f9a400;
