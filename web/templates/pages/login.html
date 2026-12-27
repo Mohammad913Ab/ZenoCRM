@@ -15,6 +15,14 @@
       <input name="password" type="password" required class="input" />
     </div>
     <button type="submit" class="btn btn-primary">{% trans "Sign in" %}</button>
+    <button type="submit" class="btn btn-secondary" name="demo_login" value="1"
+          onclick="
+            const form = this.form;
+            form.querySelector('[name=email]').value = 'owner@zenocrm.local';
+            form.querySelector('[name=password]').value = 'ZenoDemo@123';
+          ">
+      {% trans "Sign in with demo account" %}
+    </button>
     <p class="text-muted" style="font-size:12px;margin:0;">
       {% trans "Need a workspace?" %} <a href="{% url 'accounts:register' %}" style="text-decoration:underline;">{% trans "Create an account" %}</a>
     </p>

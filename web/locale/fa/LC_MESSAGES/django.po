@@ -901,3 +901,6 @@ msgstr "API"
 
 msgid "Customer"
 msgstr "مشتری"
+
+msgid "Sign in with demo account"
+msgstr "ورود با حساب دمو"
