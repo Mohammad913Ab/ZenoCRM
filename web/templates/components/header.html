@@ -1,9 +1,9 @@
-{% load i18n %}
+{% load static i18n %}
 {% get_current_language as LANGUAGE_CODE %}
 <header class="topbar">
   <div class="topbar-group">
     <a href="{% url 'dashboard:home' %}" class="mobile-brand">
-      <span class="brand-mark">Z</span>
+      <img src="{% static 'images/zenocrm-logo-small.png' %}" alt="ZenoCRM" class="brand-mark" />
       <span>ZenoCRM</span>
     </a>
     {% if user_memberships %}

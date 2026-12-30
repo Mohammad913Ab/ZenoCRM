@@ -1,7 +1,7 @@
-{% load i18n %}
+{% load static i18n %}
 <aside id="app-sidebar" class="sidebar">
   <a href="{% url 'dashboard:home' %}" class="sidebar-brand">
-    <span class="brand-mark">Z</span>
+    <img src="{% static 'images/zenocrm-logo-small.png' %}" alt="ZenoCRM" class="brand-mark" />
     <span>ZenoCRM</span>
   </a>
   <nav class="sidebar-nav" aria-label="{% trans 'Main navigation' %}">

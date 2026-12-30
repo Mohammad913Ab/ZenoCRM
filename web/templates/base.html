@@ -6,8 +6,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{% block title %}ZenoCRM{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/zenocrm-meta-icon.png' %}" />
+    <link rel="shortcut icon" type="image/png" href="{% static 'images/zenocrm-meta-icon.png' %}" />
+    <link rel="apple-touch-icon" href="{% static 'images/zenocrm-meta-icon.png' %}" />
     <script src="{% static 'js/theme.js' %}?v=5"></script>
-    <link rel="stylesheet" href="{% static 'css/app.css' %}?v=6" />
+    <link rel="stylesheet" href="{% static 'css/app.css' %}?v=7" />
   </head>
   <body>
     {% if user.is_authenticated %}
@@ -28,7 +31,7 @@
         <main class="auth-main">
           <div class="auth-toolbar">
             <div style="display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;">
-              <span class="brand-mark">Z</span>
+              <img src="{% static 'images/zenocrm-logo-small.png' %}" alt="ZenoCRM" class="brand-mark" />
               <span>ZenoCRM</span>
             </div>
             <form method="post" action="{% url 'set_language' %}" class="inline-form">
